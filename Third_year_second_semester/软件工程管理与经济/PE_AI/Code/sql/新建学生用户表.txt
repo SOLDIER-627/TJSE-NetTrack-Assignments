@@ -1,0 +1,15 @@
+CREATE TABLE student (
+    id VARCHAR(50),
+    password VARCHAR(50) NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    gender VARCHAR(50) NOT NULL,
+    college VARCHAR(100) NOT NULL,
+    department VARCHAR(100),
+    major VARCHAR(100),
+    created_time DATE,
+    login_time DATE,
+    PRIMARY KEY (id),
+    FOREIGN KEY (id)
+        REFERENCES std_student(id)
+        ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

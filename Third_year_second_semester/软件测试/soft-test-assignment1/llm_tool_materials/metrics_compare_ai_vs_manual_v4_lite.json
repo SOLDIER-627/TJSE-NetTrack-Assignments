@@ -1,0 +1,133 @@
+{
+  "left_name": "AI_V4_Lite",
+  "right_name": "Manual_Baseline",
+  "left_module": "E:\\Homework\\SoftwareTest\\Assignment1\\soft-test-assignment1\\whitebox_target\\order_checkout.py",
+  "right_module": "E:\\Homework\\SoftwareTest\\Assignment1\\soft-test-assignment1\\whitebox_target\\order_checkout.py",
+  "metrics": {
+    "statement": {
+      "AI_V4_Lite": {
+        "covered": 104,
+        "total": 113,
+        "coverage_percent": 92.04,
+        "missing_lines": [
+          42,
+          63,
+          68,
+          81,
+          83,
+          108,
+          148,
+          150,
+          152
+        ]
+      },
+      "Manual_Baseline": {
+        "covered": 113,
+        "total": 113,
+        "coverage_percent": 100.0,
+        "missing_lines": []
+      },
+      "delta_pp": 7.96
+    },
+    "branch": {
+      "AI_V4_Lite": {
+        "covered": 56,
+        "total": 66,
+        "coverage_percent": 84.85,
+        "missing_branches": [
+          [
+            41,
+            42
+          ],
+          [
+            62,
+            63
+          ],
+          [
+            67,
+            68
+          ],
+          [
+            80,
+            81
+          ],
+          [
+            82,
+            83
+          ],
+          [
+            85,
+            40
+          ],
+          [
+            107,
+            108
+          ],
+          [
+            147,
+            148
+          ],
+          [
+            149,
+            150
+          ],
+          [
+            151,
+            152
+          ]
+        ],
+        "partial_branches": 10
+      },
+      "Manual_Baseline": {
+        "covered": 66,
+        "total": 66,
+        "coverage_percent": 100.0,
+        "missing_branches": [],
+        "partial_branches": 0
+      },
+      "delta_pp": 15.15
+    },
+    "condition_lite": {
+      "AI_V4_Lite": {
+        "covered_outcomes": 56,
+        "total_outcomes": 66,
+        "coverage_percent": 84.85
+      },
+      "Manual_Baseline": {
+        "covered_outcomes": 66,
+        "total_outcomes": 66,
+        "coverage_percent": 100.0
+      },
+      "delta_pp": 15.15
+    },
+    "path_lite": {
+      "AI_V4_Lite": {
+        "observed_paths": 29,
+        "target_paths": 48,
+        "coverage_percent": 60.42,
+        "path_max_tests": 80
+      },
+      "Manual_Baseline": {
+        "observed_paths": 39,
+        "target_paths": 48,
+        "coverage_percent": 81.25,
+        "path_max_tests": 80
+      },
+      "delta_pp": 20.83
+    },
+    "du_lite": {
+      "AI_V4_Lite": {
+        "covered_pairs": 106,
+        "total_pairs": 112,
+        "coverage_percent": 94.64
+      },
+      "Manual_Baseline": {
+        "covered_pairs": 106,
+        "total_pairs": 112,
+        "coverage_percent": 94.64
+      },
+      "delta_pp": 0.0
+    }
+  },
+  "generated_at": "2026-04-16T17:15:50"
+}

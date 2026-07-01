@@ -1,0 +1,141 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.user
+*.userosscache
+*.sln.docstates
+
+# Node - PE_AI_Manager_Frontend & PE_AI_Student_UniApp
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.local
+*.tsbuildinfo
+.eslintcache
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Python - AIChat & Yolo_backend & 测试数据生成
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.env
+.venv
+pip-log.txt
+pip-delete-this-directory.txt
+*.egg-info/
+.eggs/
+*.egg
+dist/
+build/
+yolov8n-pose.pt
+*.pt
+*.pth
+model/
+models/
+*.db
+*.sqlite
+.pydeps
+
+# Java - pe-ai-backend
+target/
+*.class
+*.jar
+*.war
+*.ear
+.mvn/
+!**/src/main/resources/application.yml
+application-local.yml
+application-dev.yml
+
+# .NET - SE_PE_AI_Manager
+bin/
+obj/
+*.pdb
+*.dll
+*.exe
+publish/
+
+# UniApp - PE_AI_Student_UniApp
+unpackage/
+wxcomponents/
+miniprogram/
+
+# Build outputs
+*.apk
+*.ipa
+*.app
+*.appcache
+*.webapp
+
+# Uploads and user data
+uploads/
+data/
+*.csv
+!Code/SE_PE_AI_Manager/std_student.csv
+!Code/SE_PE_AI_Manager/std_teacher.csv
+
+# Misc
+*.bak
+*.tmp
+*.temp
+*.swp
+*~
+
+# Deploy secrets（含 Supabase service_role key，严禁提交）
+Code/deploy/autodl/secrets.env
+**/secrets.env
+
+# Local course/report artifacts
+/2026_Slides Lesson09-10_Software Cost Estimation V2.pdf
+/6089464.txt
+/Experiment2_Software_Size_Measurement.pdf
+/Experiment_2_Report.md
+/Experiment_2_Report_ZH.md
+/Code/2026_Slides Lesson09-10_Software Cost Estimation V2.pdf
+/ex2
+/ex3
+/Code/实验二_软件规模度量_功能点分析.pdf
+/其他人的报告/
+
+# Local Assistant cache & Word temp files
+.claude/
+**/ .claude/
+~$*
+**/~$*
+
+# SE course documents (SDS / SRS / SEE / SEM — not part of the codebase)
+/Docs/
+/Glossary_术语统一对照表.md
+/SDS/
+/SRS/
+/SEE/
+/SEM/
+/*.docx
+/*.txt
+!README.md
+!AGENTS.md
+!CLAUDE.md
+!DEPLOY_AUTODL_AI.md
+!DEPLOY_RENDER_SUPABASE.md
+!karpathy-guidelines.SKILL.md

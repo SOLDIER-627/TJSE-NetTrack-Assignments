@@ -1,0 +1,5 @@
+.structured-page .text-cell {
+  max-width: 300px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}

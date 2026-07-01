@@ -1,0 +1,82 @@
+{
+  "left_name": "Login_AI_Revised",
+  "right_name": "Login_Manual_Baseline",
+  "left_module": "E:\\Homework\\SoftwareTest\\Assignment1\\soft-test-assignment1\\login_system\\auth.py",
+  "right_module": "E:\\Homework\\SoftwareTest\\Assignment1\\soft-test-assignment1\\login_system\\auth.py",
+  "metrics": {
+    "statement": {
+      "Login_AI_Revised": {
+        "covered": 58,
+        "total": 58,
+        "coverage_percent": 100.0,
+        "missing_lines": []
+      },
+      "Login_Manual_Baseline": {
+        "covered": 58,
+        "total": 58,
+        "coverage_percent": 100.0,
+        "missing_lines": []
+      },
+      "delta_pp": 0.0
+    },
+    "branch": {
+      "Login_AI_Revised": {
+        "covered": 26,
+        "total": 26,
+        "coverage_percent": 100.0,
+        "missing_branches": [],
+        "partial_branches": 0
+      },
+      "Login_Manual_Baseline": {
+        "covered": 26,
+        "total": 26,
+        "coverage_percent": 100.0,
+        "missing_branches": [],
+        "partial_branches": 0
+      },
+      "delta_pp": 0.0
+    },
+    "condition_lite": {
+      "Login_AI_Revised": {
+        "covered_outcomes": 26,
+        "total_outcomes": 26,
+        "coverage_percent": 100.0
+      },
+      "Login_Manual_Baseline": {
+        "covered_outcomes": 26,
+        "total_outcomes": 26,
+        "coverage_percent": 100.0
+      },
+      "delta_pp": 0.0
+    },
+    "path_lite": {
+      "Login_AI_Revised": {
+        "observed_paths": 20,
+        "target_paths": 21,
+        "coverage_percent": 95.24,
+        "path_max_tests": 80
+      },
+      "Login_Manual_Baseline": {
+        "observed_paths": 17,
+        "target_paths": 21,
+        "coverage_percent": 80.95,
+        "path_max_tests": 80
+      },
+      "delta_pp": -14.29
+    },
+    "du_lite": {
+      "Login_AI_Revised": {
+        "covered_pairs": 26,
+        "total_pairs": 33,
+        "coverage_percent": 78.79
+      },
+      "Login_Manual_Baseline": {
+        "covered_pairs": 33,
+        "total_pairs": 33,
+        "coverage_percent": 100.0
+      },
+      "delta_pp": 21.21
+    }
+  },
+  "generated_at": "2026-04-16T20:25:59"
+}

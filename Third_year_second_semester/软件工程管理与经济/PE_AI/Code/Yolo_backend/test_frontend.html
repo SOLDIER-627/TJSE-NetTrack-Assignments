@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YOLO 视频处理测试</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #947bad 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        .section {
+            margin-bottom: 25px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            background: #fafafa;
+        }
+        .section h2 {
+            margin: 0 0 15px 0;
+            color: #555;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section h2::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: #667eea;
+            border-radius: 2px;
+        }
+        .form-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        .form-group {
+            flex: 1;
+            min-width: 150px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #444;
+            font-size: 14px;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        input[type="file"] {
+            padding: 8px;
+        }
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        button.secondary {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+        button.danger {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+            font-size: 14px;
+        }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .video-preview {
+            margin-top: 15px;
+            text-align: center;
+        }
+        .video-preview img, .video-preview video {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .stats {
+            margin-top: 10px;
+            padding: 12px;
+            background: #f0f0f0;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        th { background: #f5f5f5; font-weight: 600; }
+        .config-bar {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .config-bar label {
+            font-weight: 600;
+            color: #555;
+        }
+        .config-bar input {
+            width: 200px;
+        }
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 5px;
+        }
+        .status-dot.online { background: #28a745; }
+        .status-dot.offline { background: #dc3545; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>YOLO 视频处理测试</h1>
+
+        <!-- 服务配置 -->
+        <div class="config-bar">
+            <label>服务地址:</label>
+            <input type="text" id="baseUrl" value="http://localhost:8000" placeholder="http://localhost:8000">
+            <button type="button" onclick="checkHealth()" style="padding: 8px 16px;">
+                <span class="status-dot" id="statusDot"></span>检测连接
+            </button>
+        </div>
+
+        <!-- 视频处理 -->
+        <div class="section">
+            <h2>视频处理</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>作业ID</label>
+                    <input type="text" id="homeworkId" placeholder="如: hw001">
+                </div>
+                <div class="form-group">
+                    <label>学生ID</label>
+                    <input type="text" id="studentId" placeholder="如: stu001">
+                </div>
+                <div class="form-group">
+                    <label>动作类型</label>
+                    <select id="poseType">
+                        <option value="pushup">俯卧撑</option>
+                        <option value="squat">深蹲</option>
+                        <option value="deadlift">硬拉</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group" style="flex: 2;">
+                    <label>选择视频</label>
+                    <input type="file" id="videoFile" accept="video/*">
+                </div>
+            </div>
+            <div class="btn-group">
+                <button type="button" onclick="processAndSave()">处理并保存</button>
+                <button type="button" onclick="streamProcess()" class="secondary">流式预览</button>
+            </div>
+            <div id="processStats" class="stats" style="display:none;"></div>
+            <div class="video-preview">
+                <img id="previewImg" style="display:none;" alt="预览">
+            </div>
+            <div id="processResult" class="result"></div>
+        </div>
+
+        <!-- 查看视频 -->
+        <div class="section">
+            <h2>查看已处理视频</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>作业ID</label>
+                    <input type="text" id="viewHomeworkId" placeholder="作业ID">
+                </div>
+                <div class="form-group">
+                    <label>学生ID</label>
+                    <input type="text" id="viewStudentId" placeholder="学生ID">
+                </div>
+            </div>
+            <div class="btn-group">
+                <button type="button" onclick="viewVideo(false)" class="secondary">预览视频</button>
+                <button type="button" onclick="viewVideo(true)">下载视频</button>
+            </div>
+            <div class="video-preview">
+                <video id="videoPlayer" controls style="display:none;"></video>
+            </div>
+        </div>
+
+        <!-- 查询记录 -->
+        <div class="section">
+            <h2>查询记录</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>作业ID</label>
+                    <input type="text" id="queryHomeworkId" placeholder="作业ID">
+                </div>
+                <div class="form-group">
+                    <label>学生ID</label>
+                    <input type="text" id="queryStudentId" placeholder="学生ID">
+                </div>
+                <div class="form-group">
+                    <label>动作类型</label>
+                    <select id="queryPoseType">
+                        <option value="">全部</option>
+                        <option value="pushup">俯卧撑</option>
+                        <option value="squat">深蹲</option>
+                        <option value="deadlift">硬拉</option>
+                    </select>
+                </div>
+            </div>
+            <div class="btn-group">
+                <button type="button" onclick="queryRecords()">查询记录</button>
+                <button type="button" onclick="queryAllRecords()" class="secondary">查询全部</button>
+            </div>
+            <div id="queryResult" class="result"></div>
+            <table id="recordsTable" style="display:none;">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>作业ID</th>
+                        <th>学生ID</th>
+                        <th>动作</th>
+                        <th>总数</th>
+                        <th>正确</th>
+                        <th>错误</th>
+                        <th>准确率</th>
+                        <th>时长</th>
+                    </tr>
+                </thead>
+                <tbody id="recordsBody"></tbody>
+            </table>
+        </div>
+
+        <!-- 学生所有记录 -->
+        <div class="section">
+            <h2>学生所有记录</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>学生ID</label>
+                    <input type="text" id="allRecordsStudentId" placeholder="学生ID">
+                </div>
+            </div>
+            <button type="button" onclick="getStudentAllRecords()">获取所有记录</button>
+            <div id="allRecordsResult" class="result"></div>
+        </div>
+    </div>
+
+    <script>
+        // 获取基础URL
+        function getBaseUrl() {
+            return document.getElementById('baseUrl').value.trim() || 'http://localhost:8000';
+        }
+
+        // 显示结果
+        function showResult(elementId, message, type) {
+            const el = document.getElementById(elementId);
+            el.innerHTML = message;
+            el.className = `result ${type}`;
+            el.style.display = 'block';
+        }
+
+        // 检测服务状态
+        async function checkHealth() {
+            const dot = document.getElementById('statusDot');
+            try {
+                const res = await fetch(`${getBaseUrl()}/health`);
+                if (res.ok) {
+                    dot.className = 'status-dot online';
+                    alert('服务连接正常！');
+                } else {
+                    dot.className = 'status-dot offline';
+                    alert('服务响应异常');
+                }
+            } catch (e) {
+                dot.className = 'status-dot offline';
+                alert('无法连接服务: ' + e.message);
+            }
+        }
+
+        // 处理并保存视频
+        async function processAndSave() {
+            const homeworkId = document.getElementById('homeworkId').value.trim();
+            const studentId = document.getElementById('studentId').value.trim();
+            const poseType = document.getElementById('poseType').value;
+            const videoFile = document.getElementById('videoFile').files[0];
+
+            if (!homeworkId || !studentId) {
+                alert('请输入作业ID和学生ID');
+                return;
+            }
+            if (!videoFile) {
+                alert('请选择视频文件');
+                return;
+            }
+
+            const stats = document.getElementById('processStats');
+            const preview = document.getElementById('previewImg');
+            stats.style.display = 'block';
+            stats.innerHTML = '正在上传视频...';
+            preview.style.display = 'none';
+
+            const formData = new FormData();
+            formData.append('file', videoFile);
+
+            const url = `${getBaseUrl()}/process_and_save_video?homework_id=${encodeURIComponent(homeworkId)}&student_id=${encodeURIComponent(studentId)}&pose_type=${poseType}`;
+
+            try {
+                const response = await fetch(url, { method: 'POST', body: formData });
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder();
+                let buffer = '';
+
+                function processStream() {
+                    reader.read().then(({ done, value }) => {
+                        if (done) {
+                            stats.innerHTML += '<br>处理完成！';
+                            return;
+                        }
+
+                        buffer += decoder.decode(value, { stream: true });
+                        const lines = buffer.split('\n\n');
+                        buffer = lines.pop();
+
+                        for (const chunk of lines) {
+                            if (chunk.startsWith('data: ')) {
+                                try {
+                                    const data = JSON.parse(chunk.slice(6));
+                                    handleSSEEvent(data, stats, preview);
+                                } catch (e) {}
+                            }
+                        }
+                        processStream();
+                    });
+                }
+                processStream();
+            } catch (e) {
+                showResult('processResult', '处理失败: ' + e.message, 'error');
+            }
+        }
+
+        // 处理SSE事件
+        function handleSSEEvent(data, stats, preview) {
+            switch (data.event) {
+                case 'init':
+                    stats.innerHTML = `<strong>初始化:</strong> ${data.data.message}`;
+                    break;
+                case 'frame':
+                    if (data.data.image) {
+                        preview.src = `data:image/jpeg;base64,${data.data.image}`;
+                        preview.style.display = 'block';
+                    }
+                    stats.innerHTML = `处理中: 第${data.data.processed_frame_count}帧 | 计数: ${data.data.count}/${data.data.max_count}`;
+                    break;
+                case 'final_stats':
+                    stats.innerHTML = `
+                        <strong>处理完成!</strong><br>
+                        总次数: ${data.data.max_count}<br>
+                        处理帧数: ${data.data.processed_frame_count}<br>
+                        用时: ${parseFloat(data.data.total_time).toFixed(2)}秒
+                    `;
+                    if (data.data.video_url) {
+                        showResult('processResult', `视频已保存: <a href="${getBaseUrl()}${data.data.video_url}" target="_blank">点击查看</a>`, 'success');
+                    }
+                    break;
+                case 'error':
+                    showResult('processResult', '错误: ' + data.data.message, 'error');
+                    break;
+            }
+        }
+
+        // 流式预览
+        async function streamProcess() {
+            const poseType = document.getElementById('poseType').value;
+            const videoFile = document.getElementById('videoFile').files[0];
+
+            if (!videoFile) {
+                alert('请选择视频文件');
+                return;
+            }
+
+            const stats = document.getElementById('processStats');
+            const preview = document.getElementById('previewImg');
+            stats.style.display = 'block';
+            stats.innerHTML = '正在处理...';
+            preview.style.display = 'none';
+
+            const formData = new FormData();
+            formData.append('file', videoFile);
+
+            const url = `${getBaseUrl()}/stream_process_video?pose_type=${poseType}`;
+
+            try {
+                const response = await fetch(url, { method: 'POST', body: formData });
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder();
+                let buffer = '';
+
+                function processStream() {
+                    reader.read().then(({ done, value }) => {
+                        if (done) return;
+                        buffer += decoder.decode(value, { stream: true });
+                        const lines = buffer.split('\n\n');
+                        buffer = lines.pop();
+                        for (const chunk of lines) {
+                            if (chunk.startsWith('data: ')) {
+                                try {
+                                    const data = JSON.parse(chunk.slice(6));
+                                    handleSSEEvent(data, stats, preview);
+                                } catch (e) {}
+                            }
+                        }
+                        processStream();
+                    });
+                }
+                processStream();
+            } catch (e) {
+                showResult('processResult', '处理失败: ' + e.message, 'error');
+            }
+        }
+
+        // 查看/下载视频
+        function viewVideo(download) {
+            const homeworkId = document.getElementById('viewHomeworkId').value.trim();
+            const studentId = document.getElementById('viewStudentId').value.trim();
+
+            if (!homeworkId || !studentId) {
+                alert('请输入作业ID和学生ID');
+                return;
+            }
+
+            const url = `${getBaseUrl()}/get_processed_video?homework_id=${encodeURIComponent(homeworkId)}&student_id=${encodeURIComponent(studentId)}&download=${download}`;
+
+            if (download) {
+                // 下载模式
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `video_${homeworkId}_${studentId}.mp4`;
+                a.click();
+            } else {
+                // 预览模式 - 使用 SSE 流式显示
+                const player = document.getElementById('videoPlayer');
+                const container = player.parentElement;
+
+                // 创建 Canvas 用于显示帧
+                let canvas = document.getElementById('previewCanvas');
+                if (!canvas) {
+                    canvas = document.createElement('canvas');
+                    canvas.id = 'previewCanvas';
+                    canvas.style.maxWidth = '100%';
+                    canvas.style.borderRadius = '8px';
+                    canvas.style.backgroundColor = '#000';
+                    container.insertBefore(canvas, player);
+                }
+                canvas.style.display = 'block';
+                player.style.display = 'none';
+
+                const ctx = canvas.getContext('2d');
+                const img = new Image();
+
+                // 使用 EventSource 接收 SSE 流
+                const eventSource = new EventSource(url);
+
+                eventSource.onmessage = function(event) {
+                    try {
+                        const data = JSON.parse(event.data);
+                        if (data.event === 'frame' && data.data.image) {
+                            img.onload = function() {
+                                canvas.width = img.width;
+                                canvas.height = img.height;
+                                ctx.drawImage(img, 0, 0);
+                            };
+                            img.src = `data:image/jpeg;base64,${data.data.image}`;
+                        } else if (data.event === 'complete') {
+                            eventSource.close();
+                        } else if (data.event === 'error') {
+                            alert('预览错误: ' + data.data.message);
+                            eventSource.close();
+                        }
+                    } catch (e) {}
+                };
+
+                eventSource.onerror = function() {
+                    eventSource.close();
+                };
+            }
+        }
+
+        // 查询记录
+        async function queryRecords() {
+            const homeworkId = document.getElementById('queryHomeworkId').value.trim();
+            const studentId = document.getElementById('queryStudentId').value.trim();
+            const poseType = document.getElementById('queryPoseType').value;
+
+            let url = `${getBaseUrl()}/query_records?homework_id=${encodeURIComponent(homeworkId)}&student_id=${encodeURIComponent(studentId)}`;
+            if (poseType) url += `&pose_type=${poseType}`;
+
+            try {
+                const res = await fetch(url);
+                if (res.ok) {
+                    const records = await res.json();
+                    displayRecords(records);
+                } else {
+                    showResult('queryResult', '未找到记录', 'error');
+                }
+            } catch (e) {
+                showResult('queryResult', '查询失败: ' + e.message, 'error');
+            }
+        }
+
+        // 查询所有记录
+        async function queryAllRecords() {
+            try {
+                const res = await fetch(`${getBaseUrl()}/query_all_records`);
+                if (res.ok) {
+                    const records = await res.json();
+                    displayRecords(records);
+                }
+            } catch (e) {
+                showResult('queryResult', '查询失败: ' + e.message, 'error');
+            }
+        }
+
+        // 显示记录表格
+        function displayRecords(records) {
+            const table = document.getElementById('recordsTable');
+            const tbody = document.getElementById('recordsBody');
+            tbody.innerHTML = '';
+
+            if (!records || records.length === 0) {
+                showResult('queryResult', '未找到记录', 'error');
+                table.style.display = 'none';
+                return;
+            }
+
+            records.forEach(r => {
+                const accuracy = r.total_count > 0 ? ((r.correct_count / r.total_count) * 100).toFixed(1) + '%' : '-';
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${r.id}</td>
+                    <td>${r.homework_id}</td>
+                    <td>${r.student_id}</td>
+                    <td>${r.pose_type}</td>
+                    <td>${r.total_count || 0}</td>
+                    <td>${r.correct_count || 0}</td>
+                    <td>${r.incorrect_count || 0}</td>
+                    <td>${accuracy}</td>
+                    <td>${r.video_duration ? r.video_duration.toFixed(1) + 's' : '-'}</td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            table.style.display = 'table';
+            showResult('queryResult', `找到 ${records.length} 条记录`, 'success');
+        }
+
+        // 获取学生所有记录
+        async function getStudentAllRecords() {
+            const studentId = document.getElementById('allRecordsStudentId').value.trim();
+            if (!studentId) {
+                alert('请输入学生ID');
+                return;
+            }
+
+            try {
+                const res = await fetch(`${getBaseUrl()}/api/student/all-records/${encodeURIComponent(studentId)}`);
+                if (res.ok) {
+                    const records = await res.json();
+                    showResult('allRecordsResult', `找到 ${records.length} 条记录`, 'success');
+                    console.log('学生记录:', records);
+                } else {
+                    showResult('allRecordsResult', '未找到记录', 'error');
+                }
+            } catch (e) {
+                showResult('allRecordsResult', '查询失败: ' + e.message, 'error');
+            }
+        }
+
+        // 页面加载时检测服务
+        window.onload = checkHealth;
+    </script>
+</body>
+</html>

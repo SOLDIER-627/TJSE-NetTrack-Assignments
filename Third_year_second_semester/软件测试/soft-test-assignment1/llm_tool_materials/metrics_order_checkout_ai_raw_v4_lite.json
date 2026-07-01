@@ -1,0 +1,413 @@
+{
+  "meta": {
+    "generated_at": "2026-04-16T20:08:30",
+    "project_root": "E:\\Homework\\SoftwareTest\\Assignment1\\soft-test-assignment1",
+    "module_path": "E:\\Homework\\SoftwareTest\\Assignment1\\soft-test-assignment1\\whitebox_target\\order_checkout.py",
+    "module_import": "whitebox_target.order_checkout",
+    "test_targets": [
+      "tests/test_order_checkout_llm_v3b.py"
+    ],
+    "coverage_entry_key": "whitebox_target\\order_checkout.py",
+    "pytest_return_code": 1,
+    "pytest_du_trace_return_code": 1
+  },
+  "statement": {
+    "covered": 104,
+    "total": 113,
+    "coverage_percent": 92.04,
+    "missing_lines": [
+      42,
+      63,
+      68,
+      81,
+      83,
+      108,
+      148,
+      150,
+      152
+    ]
+  },
+  "branch": {
+    "covered": 56,
+    "total": 66,
+    "coverage_percent": 84.85,
+    "missing_branches": [
+      [
+        41,
+        42
+      ],
+      [
+        62,
+        63
+      ],
+      [
+        67,
+        68
+      ],
+      [
+        80,
+        81
+      ],
+      [
+        82,
+        83
+      ],
+      [
+        85,
+        40
+      ],
+      [
+        107,
+        108
+      ],
+      [
+        147,
+        148
+      ],
+      [
+        149,
+        150
+      ],
+      [
+        151,
+        152
+      ]
+    ],
+    "partial_branches": 10
+  },
+  "condition_lite": {
+    "covered_outcomes": 56,
+    "total_outcomes": 66,
+    "coverage_percent": 84.85
+  },
+  "path_lite": {
+    "observed_paths": 26,
+    "target_paths": 48,
+    "coverage_percent": 54.17,
+    "path_max_tests": 80
+  },
+  "du_lite": {
+    "covered_pairs": 106,
+    "total_pairs": 112,
+    "coverage_percent": 94.64
+  },
+  "functions": [
+    {
+      "name": "_round2",
+      "line_range": {
+        "start": 29,
+        "end": 31
+      },
+      "cyclomatic_complexity": 1,
+      "condition_points": [],
+      "condition": {
+        "covered_outcomes": 0,
+        "total_outcomes": 0,
+        "coverage_percent": 0.0
+      },
+      "path": {
+        "target_paths": 1,
+        "observed_paths": 2,
+        "coverage_percent": 100.0
+      },
+      "du": {
+        "covered_pairs": 1,
+        "total_pairs": 1,
+        "coverage_percent": 100.0
+      }
+    },
+    {
+      "name": "calculate_discount",
+      "line_range": {
+        "start": 101,
+        "end": 137
+      },
+      "cyclomatic_complexity": 12,
+      "condition_points": [
+        {
+          "line": 107,
+          "kind": "if",
+          "expr": "subtotal < 0"
+        },
+        {
+          "line": 111,
+          "kind": "if",
+          "expr": "member not in MEMBERSHIP_DISCOUNT"
+        },
+        {
+          "line": 118,
+          "kind": "if",
+          "expr": "coupon_code == \"SAVE10\""
+        },
+        {
+          "line": 120,
+          "kind": "if",
+          "expr": "coupon_code == \"NEWUSER15\""
+        },
+        {
+          "line": 122,
+          "kind": "if",
+          "expr": "coupon_code == \"HALF20\""
+        },
+        {
+          "line": 124,
+          "kind": "if",
+          "expr": "coupon_code in (\"\", \"NO_DISCOUNT\", \"FREESHIP\")"
+        },
+        {
+          "line": 129,
+          "kind": "if",
+          "expr": "coupon_code == \"NEWUSER15\""
+        }
+      ],
+      "condition": {
+        "covered_outcomes": 13,
+        "total_outcomes": 14,
+        "coverage_percent": 92.86
+      },
+      "path": {
+        "target_paths": 12,
+        "observed_paths": 6,
+        "coverage_percent": 50.0
+      },
+      "du": {
+        "covered_pairs": 21,
+        "total_pairs": 23,
+        "coverage_percent": 91.3
+      }
+    },
+    {
+      "name": "calculate_shipping",
+      "line_range": {
+        "start": 140,
+        "end": 174
+      },
+      "cyclomatic_complexity": 13,
+      "condition_points": [
+        {
+          "line": 147,
+          "kind": "if",
+          "expr": "payable_amount < 0"
+        },
+        {
+          "line": 149,
+          "kind": "if",
+          "expr": "total_weight < 0"
+        },
+        {
+          "line": 151,
+          "kind": "if",
+          "expr": "not isinstance(region, str)"
+        },
+        {
+          "line": 155,
+          "kind": "if",
+          "expr": "region_key not in SHIPPING_BASE"
+        },
+        {
+          "line": 159,
+          "kind": "if",
+          "expr": "express"
+        },
+        {
+          "line": 161,
+          "kind": "if",
+          "expr": "total_weight > 5"
+        },
+        {
+          "line": 166,
+          "kind": "if",
+          "expr": "not express"
+        },
+        {
+          "line": 167,
+          "kind": "if",
+          "expr": "payable_amount >= 88 and region_key != \"remote\""
+        },
+        {
+          "line": 169,
+          "kind": "if",
+          "expr": "coupon_code == \"FREESHIP\" and payable_amount >= 50"
+        },
+        {
+          "line": 172,
+          "kind": "if",
+          "expr": "free_shipping"
+        }
+      ],
+      "condition": {
+        "covered_outcomes": 17,
+        "total_outcomes": 20,
+        "coverage_percent": 85.0
+      },
+      "path": {
+        "target_paths": 13,
+        "observed_paths": 6,
+        "coverage_percent": 46.15
+      },
+      "du": {
+        "covered_pairs": 18,
+        "total_pairs": 20,
+        "coverage_percent": 90.0
+      }
+    },
+    {
+      "name": "calculate_subtotal",
+      "line_range": {
+        "start": 91,
+        "end": 98
+      },
+      "cyclomatic_complexity": 2,
+      "condition_points": [
+        {
+          "line": 95,
+          "kind": "for",
+          "expr": "<iter>"
+        }
+      ],
+      "condition": {
+        "covered_outcomes": 2,
+        "total_outcomes": 2,
+        "coverage_percent": 100.0
+      },
+      "path": {
+        "target_paths": 2,
+        "observed_paths": 3,
+        "coverage_percent": 100.0
+      },
+      "du": {
+        "covered_pairs": 7,
+        "total_pairs": 9,
+        "coverage_percent": 77.78
+      }
+    },
+    {
+      "name": "checkout_order",
+      "line_range": {
+        "start": 177,
+        "end": 214
+      },
+      "cyclomatic_complexity": 2,
+      "condition_points": [],
+      "condition": {
+        "covered_outcomes": 0,
+        "total_outcomes": 0,
+        "coverage_percent": 0.0
+      },
+      "path": {
+        "target_paths": 2,
+        "observed_paths": 3,
+        "coverage_percent": 100.0
+      },
+      "du": {
+        "covered_pairs": 25,
+        "total_pairs": 25,
+        "coverage_percent": 100.0
+      }
+    },
+    {
+      "name": "normalize_items",
+      "line_range": {
+        "start": 34,
+        "end": 88
+      },
+      "cyclomatic_complexity": 18,
+      "condition_points": [
+        {
+          "line": 35,
+          "kind": "if",
+          "expr": "not isinstance(items, list) or not items"
+        },
+        {
+          "line": 40,
+          "kind": "for",
+          "expr": "<iter>"
+        },
+        {
+          "line": 41,
+          "kind": "if",
+          "expr": "not isinstance(item, dict)"
+        },
+        {
+          "line": 49,
+          "kind": "if",
+          "expr": "not isinstance(sku_raw, str)"
+        },
+        {
+          "line": 52,
+          "kind": "if",
+          "expr": "not sku"
+        },
+        {
+          "line": 55,
+          "kind": "if",
+          "expr": "not isinstance(qty, int)"
+        },
+        {
+          "line": 57,
+          "kind": "if",
+          "expr": "qty <= 0 or qty > MAX_QTY_PER_LINE"
+        },
+        {
+          "line": 60,
+          "kind": "if",
+          "expr": "not isinstance(unit_price, (int, float))"
+        },
+        {
+          "line": 62,
+          "kind": "if",
+          "expr": "unit_price < 0"
+        },
+        {
+          "line": 65,
+          "kind": "if",
+          "expr": "not isinstance(unit_weight, (int, float))"
+        },
+        {
+          "line": 67,
+          "kind": "if",
+          "expr": "unit_weight < 0"
+        },
+        {
+          "line": 70,
+          "kind": "if",
+          "expr": "sku not in merged"
+        },
+        {
+          "line": 80,
+          "kind": "if",
+          "expr": "existing[\"unit_price\"] != float(unit_price)"
+        },
+        {
+          "line": 82,
+          "kind": "if",
+          "expr": "existing[\"unit_weight\"] != float(unit_weight)"
+        },
+        {
+          "line": 85,
+          "kind": "if",
+          "expr": "existing[\"qty\"] > MAX_QTY_PER_LINE"
+        }
+      ],
+      "condition": {
+        "covered_outcomes": 24,
+        "total_outcomes": 30,
+        "coverage_percent": 80.0
+      },
+      "path": {
+        "target_paths": 18,
+        "observed_paths": 9,
+        "coverage_percent": 50.0
+      },
+      "du": {
+        "covered_pairs": 34,
+        "total_pairs": 34,
+        "coverage_percent": 100.0
+      }
+    }
+  ],
+  "raw_pytest_output": {
+    "coverage_stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.12.7, pytest-7.4.0, pluggy-1.0.0 -- D:\\machineLearning\\anaconda3\\python.exe\ncachedir: .pytest_cache\nrootdir: E:\\Homework\\SoftwareTest\\Assignment1\\soft-test-assignment1\nplugins: cov-4.1.0\ncollecting ... collected 43 items\n\ntests/test_order_checkout_llm_v3b.py::TestNormalizeItemsGenerated::test_tc_001 PASSED [  2%]\ntests/test_order_checkout_llm_v3b.py::TestNormalizeItemsGenerated::test_tc_002 PASSED [  4%]\ntests/test_order_checkout_llm_v3b.py::TestNormalizeItemsGenerated::test_tc_003 FAILED [  6%]\ntests/test_order_checkout_llm_v3b.py::TestNormalizeItemsGenerated::test_tc_004 PASSED [  9%]\ntests/test_order_checkout_llm_v3b.py::TestNormalizeItemsGenerated::test_tc_005 PASSED [ 11%]\ntests/test_order_checkout_llm_v3b.py::TestNormalizeItemsGenerated::test_tc_006 PASSED [ 13%]\ntests/test_order_checkout_llm_v3b.py::TestNormalizeItemsGenerated::test_tc_007 PASSED [ 16%]\ntests/test_order_checkout_llm_v3b.py::TestNormalizeItemsGenerated::test_tc_008 PASSED [ 18%]\ntests/test_order_checkout_llm_v3b.py::TestNormalizeItemsGenerated::test_tc_009 PASSED [ 20%]\ntests/test_order_checkout_llm_v3b.py::TestNormalizeItemsGenerated::test_tc_010 FAILED [ 23%]\ntests/test_order_checkout_llm_v3b.py::TestCalculateSubtotalGenerated::test_tc_011 PASSED [ 25%]\ntests/test_order_checkout_llm_v3b.py::TestCalculateSubtotalGenerated::test_tc_012 PASSED [ 27%]\ntests/test_order_checkout_llm_v3b.py::TestCalculateSubtotalGenerated::test_tc_013 PASSED [ 30%]\ntests/test_order_checkout_llm_v3b.py::TestCalculateSubtotalGenerated::test_tc_014 PASSED [ 32%]\ntests/test_order_checkout_llm_v3b.py::TestCalculateSubtotalGenerated::test_tc_015 PASSED [ 34%]\ntests/test_order_checkout_llm_v3b.py::TestCalculateDiscountGenerated::test_tc_016 PASSED [ 37%]\ntests/test_order_checkout_llm_v3b.py::TestCalculateDiscountGenerated::test_tc_017 PASSED [ 39%]\ntests/test_order_checkout_llm_v3b.py::TestCalculateDiscountGenerated::test_tc_018 FAILED [ 41%]\ntests/test_order_checkout_llm_v3b.py::TestCalculateDiscountGenerated::test_tc_019 PASSED [ 44%]\ntests/test_order_checkout_llm_v3b.py::TestCalculateDiscountGenerated::test_tc_020 FAILED [ 46%]\ntests/test_order_checkout_llm_v3b.py::TestCalculateDiscountGenerated::test_tc_021 PASSED [ 48%]\ntests/test_order_checkout_llm_v3b.py::TestCalculateDiscountGenerated::test_tc_022 PASSED [ 51%]\ntests/test_order_checkout_llm_v3b.py::TestCalculateDiscountGenerated::test_tc_023 PASSED [ 53%]\ntests/test_order_checkout_llm_v3b.py::TestCalculateDiscountGenerated::test_tc_024 FAILED [ 55%]\ntests/test_order_checkout_llm_v3b.py::TestCalculateShippingGenerated::test_tc_025 PASSED [ 58%]\ntests/test_order_checkout_llm_v3b.py::TestCalculateShippingGenerated::test_tc_026 PASSED [ 60%]\ntests/test_order_checkout_llm_v3b.py::TestCalculateShippingGenerated::test_tc_027 PASSED [ 62%]\ntests/test_order_checkout_llm_v3b.py::TestCalculateShippingGenerated::test_tc_028 PASSED [ 65%]\ntests/test_order_checkout_llm_v3b.py::TestCalculateShippingGenerated::test_tc_029 PASSED [ 67%]\ntests/test_order_checkout_llm_v3b.py::TestCalculateShippingGenerated::test_tc_030 PASSED [ 69%]\ntests/test_order_checkout_llm_v3b.py::TestCalculateShippingGenerated::test_tc_031 PASSED [ 72%]\ntests/test_order_checkout_llm_v3b.py::TestCalculateShippingGenerated::test_tc_032 PASSED [ 74%]\ntests/test_order_checkout_llm_v3b.py::TestCalculateShippingGenerated::test_tc_033 PASSED [ 76%]\ntests/test_order_checkout_llm_v3b.py::TestCheckoutOrderGenerated::test_tc_034 FAILED [ 79%]\ntests/test_order_checkout_llm_v3b.py::TestCheckoutOrderGenerated::test_tc_035 FAILED [ 81%]\ntests/test_order_checkout_llm_v3b.py::TestCheckoutOrderGenerated::test_tc_036 PASSED [ 83%]\ntests/test_order_checkout_llm_v3b.py::TestCheckoutOrderGenerated::test_tc_037 PASSED [ 86%]\ntests/test_order_checkout_llm_v3b.py::TestCheckoutOrderGenerated::test_tc_038 PASSED [ 88%]\ntests/test_order_checkout_llm_v3b.py::TestCheckoutOrderGenerated::test_tc_039 FAILED [ 90%]\ntests/test_order_checkout_llm_v3b.py::TestCheckoutOrderGenerated::test_tc_040 FAILED [ 93%]\ntests/test_order_checkout_llm_v3b.py::TestCheckoutOrderGenerated::test_tc_041 FAILED [ 95%]\ntests/test_order_checkout_llm_v3b.py::TestCheckoutOrderGenerated::test_tc_042 FAILED [ 97%]\ntests/test_order_checkout_llm_v3b.py::TestCheckoutOrderGenerated::test_tc_043 FAILED [100%]\n\n================================== FAILURES ===================================\n___________________ TestNormalizeItemsGenerated.test_tc_003 ___________________\n\nself = <test_order_checkout_llm_v3b.TestNormalizeItemsGenerated object at 0x000001A586A24290>\n\n    def test_tc_003(self):\n        # Invalid list type input\n        input_args = {'items': 'not a list'}\n        with pytest.raises(TypeError):\n>           normalize_items(**input_args)\n\ntests\\test_order_checkout_llm_v3b.py:27: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nitems = 'not a list'\n\n    def normalize_items(items: list[dict]) -> list[dict]:\n        if not isinstance(items, list) or not items:\n>           raise ValueError(\"items must be a non-empty list\")\nE           ValueError: items must be a non-empty list\n\nwhitebox_target\\order_checkout.py:36: ValueError\n___________________ TestNormalizeItemsGenerated.test_tc_010 ___________________\n\nself = <test_order_checkout_llm_v3b.TestNormalizeItemsGenerated object at 0x000001A586A24A70>\n\n    def test_tc_010(self):\n        # Item with merged quantities exceeding MAX_QTY_PER_LINE\n        input_args = {'items': [{'sku': 'SKU1', 'qty': 99, 'unit_price': 10, 'unit_weight': 1.0}, {'sku': 'SKU1', 'qty': 1, 'unit_price': 10, 'unit_weight': 1.0}]}\n        expected_output = [{'sku': 'SKU1', 'qty': 100, 'unit_price': 10.0, 'unit_weight': 1.0}]\n>       assert normalize_items(**input_args) == expected_output\n\ntests\\test_order_checkout_llm_v3b.py:69: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nitems = [{'qty': 99, 'sku': 'SKU1', 'unit_price': 10, 'unit_weight': 1.0}, {'qty': 1, 'sku': 'SKU1', 'unit_price': 10, 'unit_weight': 1.0}]\n\n    def normalize_items(items: list[dict]) -> list[dict]:\n        if not isinstance(items, list) or not items:\n            raise ValueError(\"items must be a non-empty list\")\n    \n        merged: dict[str, dict] = {}\n    \n        for item in items:\n            if not isinstance(item, dict):\n                raise TypeError(\"each item must be a dict\")\n    \n            sku_raw = item.get(\"sku\")\n            qty = item.get(\"qty\")\n            unit_price = item.get(\"unit_price\")\n            unit_weight = item.get(\"unit_weight\", 0.0)\n    \n            if not isinstance(sku_raw, str):\n                raise TypeError(\"sku must be a string\")\n            sku = sku_raw.strip().upper()\n            if not sku:\n                raise ValueError(\"sku cannot be empty\")\n    \n            if not isinstance(qty, int):\n                raise TypeError(\"qty must be an integer\")\n            if qty <= 0 or qty > MAX_QTY_PER_LINE:\n                raise ValueError(\"qty must be within 1..99\")\n    \n            if not isinstance(unit_price, (int, float)):\n                raise TypeError(\"unit_price must be numeric\")\n            if unit_price < 0:\n                raise ValueError(\"unit_price must be >= 0\")\n    \n            if not isinstance(unit_weight, (int, float)):\n                raise TypeError(\"unit_weight must be numeric\")\n            if unit_weight < 0:\n                raise ValueError(\"unit_weight must be >= 0\")\n    \n            if sku not in merged:\n                merged[sku] = {\n                    \"sku\": sku,\n                    \"qty\": qty,\n                    \"unit_price\": float(unit_price),\n                    \"unit_weight\": float(unit_weight),\n                }\n                continue\n    \n            existing = merged[sku]\n            if existing[\"unit_price\"] != float(unit_price):\n                raise ValueError(\"same sku must keep identical unit_price\")\n            if existing[\"unit_weight\"] != float(unit_weight):\n                raise ValueError(\"same sku must keep identical unit_weight\")\n            existing[\"qty\"] += qty\n            if existing[\"qty\"] > MAX_QTY_PER_LINE:\n>               raise ValueError(\"merged qty exceeds 99\")\nE               ValueError: merged qty exceeds 99\n\nwhitebox_target\\order_checkout.py:86: ValueError\n_________________ TestCalculateDiscountGenerated.test_tc_018 __________________\n\nself = <test_order_checkout_llm_v3b.TestCalculateDiscountGenerated object at 0x000001A586A246B0>\n\n    def test_tc_018(self):\n        # Coupon discount applied\n        input_args = {'subtotal': 50, 'membership': 'none', 'coupon': 'SAVE10'}\n        expected_output = (10.0, 'stackable')\n>       assert calculate_discount(**input_args) == expected_output\nE       AssertionError: assert (0.0, 'stackable') == (10.0, 'stackable')\nE         At index 0 diff: 0.0 != 10.0\nE         Full diff:\nE         - (10.0, 'stackable')\nE         ?  -\nE         + (0.0, 'stackable')\n\ntests\\test_order_checkout_llm_v3b.py:119: AssertionError\n_________________ TestCalculateDiscountGenerated.test_tc_020 __________________\n\nself = <test_order_checkout_llm_v3b.TestCalculateDiscountGenerated object at 0x000001A586A25040>\n\n    def test_tc_020(self):\n        # NEWUSER15 without first_order\n        input_args = {'subtotal': 50, 'membership': 'none', 'coupon': 'NEWUSER15', 'first_order': False}\n        expected_output = (0.0, 'stackable')\n>       assert calculate_discount(**input_args) == expected_output\nE       AssertionError: assert (0.0, 'better...p_or_newuser') == (0.0, 'stackable')\nE         At index 1 diff: 'better_of_membership_or_newuser' != 'stackable'\nE         Full diff:\nE         - (0.0, 'stackable')\nE         + (0.0, 'better_of_membership_or_newuser')\n\ntests\\test_order_checkout_llm_v3b.py:131: AssertionError\n_________________ TestCalculateDiscountGenerated.test_tc_024 __________________\n\nself = <test_order_checkout_llm_v3b.TestCalculateDiscountGenerated object at 0x000001A586A254C0>\n\n    def test_tc_024(self):\n        # Discount stacking\n        input_args = {'subtotal': 100, 'membership': 'silver', 'coupon': 'SAVE10'}\n        expected_output = (12.5, 'stackable')\n>       assert calculate_discount(**input_args) == expected_output\nE       AssertionError: assert (15.0, 'stackable') == (12.5, 'stackable')\nE         At index 0 diff: 15.0 != 12.5\nE         Full diff:\nE         - (12.5, 'stackable')\nE         ?   ^ ^\nE         + (15.0, 'stackable')\nE         ?   ^ ^\n\ntests\\test_order_checkout_llm_v3b.py:155: AssertionError\n___________________ TestCheckoutOrderGenerated.test_tc_034 ____________________\n\nself = <test_order_checkout_llm_v3b.TestCheckoutOrderGenerated object at 0x000001A586A25E80>\n\n    def test_tc_034(self):\n        # Valid inputs with no exceptions\n        input_args = {'items': [{'sku': 'SKU1', 'qty': 1, 'unit_price': 10, 'unit_weight': 1.0}], 'region': 'local', 'membership': 'silver', 'coupon': 'SAVE10'}\n        expected_output = {'lines': 1, 'subtotal': 10.0, 'discount': 2.5, 'payable': 7.5, 'shipping': 8.0, 'total': 15.5, 'total_weight': 1.0, 'free_shipping': False, 'discount_strategy': 'stackable', 'risk_tag': 'NORMAL'}\n>       assert checkout_order(**input_args) == expected_output\nE       AssertionError: assert {'discount': ...ines': 1, ...} == {'discount': ...ines': 1, ...}\nE         Omitting 7 identical items, use -vv to show\nE         Differing items:\nE         {'payable': 9.5} != {'payable': 7.5}\nE         {'discount': 0.5} != {'discount': 2.5}\nE         {'total': 17.5} != {'total': 15.5}\nE         Full diff:\nE           {...\nE         \nE         ...Full output truncated (20 lines hidden), use '-vv' to show\n\ntests\\test_order_checkout_llm_v3b.py:217: AssertionError\n___________________ TestCheckoutOrderGenerated.test_tc_035 ____________________\n\nself = <test_order_checkout_llm_v3b.TestCheckoutOrderGenerated object at 0x000001A584564A40>\n\n    def test_tc_035(self):\n        # Invalid items list causing exception\n        input_args = {'items': 'not a list', 'region': 'local'}\n        with pytest.raises(TypeError):\n>           checkout_order(**input_args)\n\ntests\\test_order_checkout_llm_v3b.py:223: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nwhitebox_target\\order_checkout.py:185: in checkout_order\n    subtotal, total_weight, normalized = calculate_subtotal(items)\nwhitebox_target\\order_checkout.py:92: in calculate_subtotal\n    normalized = normalize_items(items)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nitems = 'not a list'\n\n    def normalize_items(items: list[dict]) -> list[dict]:\n        if not isinstance(items, list) or not items:\n>           raise ValueError(\"items must be a non-empty list\")\nE           ValueError: items must be a non-empty list\n\nwhitebox_target\\order_checkout.py:36: ValueError\n___________________ TestCheckoutOrderGenerated.test_tc_039 ____________________\n\nself = <test_order_checkout_llm_v3b.TestCheckoutOrderGenerated object at 0x000001A586A25370>\n\n    def test_tc_039(self):\n        # Express with valid inputs\n        input_args = {'items': [{'sku': 'SKU1', 'qty': 1, 'unit_price': 10, 'unit_weight': 1.0}], 'region': 'local', 'membership': 'silver', 'coupon': 'SAVE10', 'express': True}\n        expected_output = {'lines': 1, 'subtotal': 10.0, 'discount': 2.5, 'payable': 7.5, 'shipping': 18.0, 'total': 25.5, 'total_weight': 1.0, 'free_shipping': False, 'discount_strategy': 'stackable', 'risk_tag': 'NORMAL'}\n>       assert checkout_order(**input_args) == expected_output\nE       AssertionError: assert {'discount': ...ines': 1, ...} == {'discount': ...ines': 1, ...}\nE         Omitting 7 identical items, use -vv to show\nE         Differing items:\nE         {'payable': 9.5} != {'payable': 7.5}\nE         {'discount': 0.5} != {'discount': 2.5}\nE         {'total': 27.5} != {'total': 25.5}\nE         Full diff:\nE           {...\nE         \nE         ...Full output truncated (20 lines hidden), use '-vv' to show\n\ntests\\test_order_checkout_llm_v3b.py:247: AssertionError\n___________________ TestCheckoutOrderGenerated.test_tc_040 ____________________\n\nself = <test_order_checkout_llm_v3b.TestCheckoutOrderGenerated object at 0x000001A586A25010>\n\n    def test_tc_040(self):\n        # First_order with valid inputs\n        input_args = {'items': [{'sku': 'SKU1', 'qty': 1, 'unit_price': 10, 'unit_weight': 1.0}], 'region': 'local', 'membership': 'silver', 'coupon': 'NEWUSER15', 'first_order': True}\n        expected_output = {'lines': 1, 'subtotal': 10.0, 'discount': 7.5, 'payable': 2.5, 'shipping': 8.0, 'total': 10.5, 'total_weight': 1.0, 'free_shipping': False, 'discount_strategy': 'better_of_membership_or_newuser', 'risk_tag': 'NORMAL'}\n>       assert checkout_order(**input_args) == expected_output\nE       AssertionError: assert {'discount': ...ines': 1, ...} == {'discount': ...ines': 1, ...}\nE         Omitting 7 identical items, use -vv to show\nE         Differing items:\nE         {'payable': 9.5} != {'payable': 2.5}\nE         {'discount': 0.5} != {'discount': 7.5}\nE         {'total': 17.5} != {'total': 10.5}\nE         Full diff:\nE           {...\nE         \nE         ...Full output truncated (20 lines hidden), use '-vv' to show\n\ntests\\test_order_checkout_llm_v3b.py:253: AssertionError\n___________________ TestCheckoutOrderGenerated.test_tc_041 ____________________\n\nself = <test_order_checkout_llm_v3b.TestCheckoutOrderGenerated object at 0x000001A586A24A40>\n\n    def test_tc_041(self):\n        # Free shipping conditions met\n        input_args = {'items': [{'sku': 'SKU1', 'qty': 1, 'unit_price': 10, 'unit_weight': 1.0}], 'region': 'local', 'membership': 'silver', 'coupon': 'FREESHIP', 'first_order': False}\n        expected_output = {'lines': 1, 'subtotal': 10.0, 'discount': 0.0, 'payable': 10.0, 'shipping': 0.0, 'total': 10.0, 'total_weight': 1.0, 'free_shipping': True, 'discount_strategy': 'stackable', 'risk_tag': 'NORMAL'}\n>       assert checkout_order(**input_args) == expected_output\nE       AssertionError: assert {'discount': ...ines': 1, ...} == {'discount': ...ines': 1, ...}\nE         Omitting 5 identical items, use -vv to show\nE         Differing items:\nE         {'payable': 9.5} != {'payable': 10.0}\nE         {'free_shipping': False} != {'free_shipping': True}\nE         {'discount': 0.5} != {'discount': 0.0}\nE         {'total': 17.5} != {'total': 10.0}\nE         {'shipping': 8.0} != {'shipping': 0.0}...\nE         \nE         ...Full output truncated (28 lines hidden), use '-vv' to show\n\ntests\\test_order_checkout_llm_v3b.py:259: AssertionError\n___________________ TestCheckoutOrderGenerated.test_tc_042 ____________________\n\nself = <test_order_checkout_llm_v3b.TestCheckoutOrderGenerated object at 0x000001A586A26060>\n\n    def test_tc_042(self):\n        # High value risk tag\n        input_args = {'items': [{'sku': 'SKU1', 'qty': 1, 'unit_price': 500, 'unit_weight': 1.0}], 'region': 'local', 'membership': 'silver', 'coupon': 'SAVE10'}\n        expected_output = {'lines': 1, 'subtotal': 500.0, 'discount': 25.0, 'payable': 475.0, 'shipping': 8.0, 'total': 483.0, 'total_weight': 1.0, 'free_shipping': False, 'discount_strategy': 'stackable', 'risk_tag': 'HIGH_VALUE'}\n>       assert checkout_order(**input_args) == expected_output\nE       AssertionError: assert {'discount': ...ines': 1, ...} == {'discount': ...ines': 1, ...}\nE         Omitting 4 identical items, use -vv to show\nE         Differing items:\nE         {'payable': 465.0} != {'payable': 475.0}\nE         {'free_shipping': True} != {'free_shipping': False}\nE         {'risk_tag': 'NORMAL'} != {'risk_tag': 'HIGH_VALUE'}\nE         {'discount': 35.0} != {'discount': 25.0}\nE         {'total': 465.0} != {'total': 483.0}...\nE         \nE         ...Full output truncated (32 lines hidden), use '-vv' to show\n\ntests\\test_order_checkout_llm_v3b.py:265: AssertionError\n___________________ TestCheckoutOrderGenerated.test_tc_043 ____________________\n\nself = <test_order_checkout_llm_v3b.TestCheckoutOrderGenerated object at 0x000001A586A26180>\n\n    def test_tc_043(self):\n        # Normal value risk tag\n        input_args = {'items': [{'sku': 'SKU1', 'qty': 1, 'unit_price': 499, 'unit_weight': 1.0}], 'region': 'local', 'membership': 'silver', 'coupon': 'SAVE10'}\n        expected_output = {'lines': 1, 'subtotal': 499.0, 'discount': 24.95, 'payable': 474.05, 'shipping': 8.0, 'total': 482.05, 'total_weight': 1.0, 'free_shipping': False, 'discount_strategy': 'stackable', 'risk_tag': 'NORMAL'}\n>       assert checkout_order(**input_args) == expected_output\nE       AssertionError: assert {'discount': ...ines': 1, ...} == {'discount': ...ines': 1, ...}\nE         Omitting 5 identical items, use -vv to show\nE         Differing items:\nE         {'payable': 464.05} != {'payable': 474.05}\nE         {'free_shipping': True} != {'free_shipping': False}\nE         {'discount': 34.95} != {'discount': 24.95}\nE         {'total': 464.05} != {'total': 482.05}\nE         {'shipping': 0.0} != {'shipping': 8.0}...\nE         \nE         ...Full output truncated (28 lines hidden), use '-vv' to show\n\ntests\\test_order_checkout_llm_v3b.py:271: AssertionError\n\n---------- coverage: platform win32, python 3.12.7-final-0 -----------\nName                                Stmts   Miss Branch BrPart  Cover   Missing\n-------------------------------------------------------------------------------\nwhitebox_target\\order_checkout.py     113      9     66     10    89%   42, 63, 68, 81, 83, 85->40, 108, 148, 150, 152\n-------------------------------------------------------------------------------\nTOTAL                                 113      9     66     10    89%\nCoverage JSON written to file E:/Homework/SoftwareTest/Assignment1/soft-test-assignment1/llm_tool_materials/.llm_metrics_tmp/coverage_metrics_main.json\n\n=========================== short test summary info ===========================\nFAILED tests/test_order_checkout_llm_v3b.py::TestNormalizeItemsGenerated::test_tc_003\nFAILED tests/test_order_checkout_llm_v3b.py::TestNormalizeItemsGenerated::test_tc_010\nFAILED tests/test_order_checkout_llm_v3b.py::TestCalculateDiscountGenerated::test_tc_018\nFAILED tests/test_order_checkout_llm_v3b.py::TestCalculateDiscountGenerated::test_tc_020\nFAILED tests/test_order_checkout_llm_v3b.py::TestCalculateDiscountGenerated::test_tc_024\nFAILED tests/test_order_checkout_llm_v3b.py::TestCheckoutOrderGenerated::test_tc_034\nFAILED tests/test_order_checkout_llm_v3b.py::TestCheckoutOrderGenerated::test_tc_035\nFAILED tests/test_order_checkout_llm_v3b.py::TestCheckoutOrderGenerated::test_tc_039\nFAILED tests/test_order_checkout_llm_v3b.py::TestCheckoutOrderGenerated::test_tc_040\nFAILED tests/test_order_checkout_llm_v3b.py::TestCheckoutOrderGenerated::test_tc_041\nFAILED tests/test_order_checkout_llm_v3b.py::TestCheckoutOrderGenerated::test_tc_042\nFAILED tests/test_order_checkout_llm_v3b.py::TestCheckoutOrderGenerated::test_tc_043\n======================== 12 failed, 31 passed in 0.54s ========================\n",
+    "coverage_stderr": ""
+  }
+}

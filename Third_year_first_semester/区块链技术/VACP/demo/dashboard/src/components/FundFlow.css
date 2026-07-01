@@ -1,0 +1,16 @@
+.fund-flow {
+  height: 200px;
+  position: relative;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  padding: 10px;
+  overflow: hidden;
+}
+
+.empty-state {
+  text-align: center;
+  color: #64748b;
+  padding: 40px;
+  font-style: italic;
+}
+

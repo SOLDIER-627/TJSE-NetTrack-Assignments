@@ -1,0 +1,63 @@
+.input-page {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.progress-panel {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+  border: 1px solid #bae6fd;
+  border-radius: 10px;
+}
+
+.progress-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.progress-status {
+  font-size: 1rem;
+}
+
+.progress-status.running {
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.progress-message {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0369a1;
+}
+
+.progress-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.progress-step {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  background: #e2e8f0;
+  color: #64748b;
+}
+
+.progress-step.active {
+  background: #0ea5e9;
+  color: #fff;
+  animation: pulse 1s infinite;
+}
+
+.progress-step.done {
+  background: #10b981;
+  color: #fff;
+}

@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+out/
+node_modules/
+frontend/dist/
+*.egg-info/
+dist/
+build/
+*.log

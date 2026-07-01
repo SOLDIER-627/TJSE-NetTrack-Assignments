@@ -1,0 +1,17 @@
+CREATE TABLE course (
+    id VARCHAR(50),
+    teacher_id VARCHAR(50) NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    info VARCHAR(3000),
+    code VARCHAR(100) NOT NULL,
+    semester int NOT null,
+    is_active TINYINT(1) DEFAULT 1 NOT NULL CHECK (is_active IN (0, 1)),
+    created_time DATE,
+    PRIMARY KEY (id),
+    FOREIGN KEY (id)
+        REFERENCES std_course(id)
+        ON DELETE CASCADE,
+    FOREIGN KEY (teacher_id)
+        REFERENCES teacher(id)
+        ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

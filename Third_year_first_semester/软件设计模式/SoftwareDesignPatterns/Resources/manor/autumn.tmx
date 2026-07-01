@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="64" height="64" tilewidth="16" tileheight="16" infinite="0" nextlayerid="12" nextobjectid="1">
+ <tileset firstgid="1" name="spring_outdoorsTileSheet." tilewidth="16" tileheight="16" tilecount="1975" columns="25">
+  <image source="fall_outdoorsTileSheet..png" width="400" height="1264"/>
+ </tileset>
+ <layer id="6" name="water" width="64" height="64">
+  <data encoding="base64" compression="zlib">
+   eJzt2kEOwUAYhuFpUmfowp30kLgFjqGOwQ38go0FU6oj+jzJt5BUzDvpUjNLqZnw5rFlndIqtq6vn0ufaez+TXRvY7tb/9h7PM8n3+/bft8+2rvYYYQ7aKty9/vsno/RfnrRv6jy1mY8U+Jde2e5zX02xG/9alvpTaFxqAEAAAAAAAAAfNvlf0Q5+1f69evXr1+/fv1T6wcAAGAYZ9aYhKQ=
+  </data>
+ </layer>
+ <layer id="1" name="floor" width="64" height="64">
+  <data encoding="base64" compression="zlib">
+   eJztmVsKwjAQRetXN6AuxNW6CcEl6kdFKPWR5nHncQbOTwl0TiaZpHSadHGc35yenGdhMoLAH/+XN/7446/OaGxY8L8vbD2LCv74e3GtDXX+Hv0vh7Lx14Uo/pbAH3/898dt/k5JLqV9cc2eHtkqWvh7rL93/1/rtxa1n0X/XncZL/411PZI7/4AMI7W/QbGYOmMBX+wfkBNprNnlGuv92SqFQDE4N9Yj1XnjX8uf/X/X+seXvxVfJr3LP7Z62/dX/X9YMU/Wv2t9fkM8A0OUA/7qO8cMb9QSuT7RJT9EKlGkVwAVDwAEkzhig==
+  </data>
+ </layer>
+ <layer id="10" name="unwalk_floor" width="64" height="64">
+  <data encoding="base64" compression="zlib">
+   eJzt2CEOwCAQRFFc73+QJhyRrENUFQPMe8nIFd9uawBAqj7tdl+t+rP7d9UXdzr9+vXr15/Z/z5r/XVfO1V6PwAAAABAuenv/Yf+7H4AAAAAgNkAmHF4aQ==
+  </data>
+ </layer>
+ <layer id="9" name="wall" width="64" height="64">
+  <data encoding="base64" compression="zlib">
+   eJzt2k0KwjAQhuEp/u3UM4ii3iJ6Uo+h3qJ2IXqE2kM4iyxTpqukTd4HPgJhoPnIshFJY7eSW2j/vQzv5+bQ0/9bSP99T/9PIf1Lv3/60z+0T/80/deajWab4uORhboeNSfNOcmJ4gp1dZqL5priQJE5KacrAAAAAAAAAAAAAIzFXfMw8vSzOb5hqDUvY6bxa45vGFrNz5jp/Ookv//69YCZxh6ZLPrb6J+v0vu3A2Y6e2SyZpXI3MiiSn1KAAAAAMDY/QFTOC0+
+  </data>
+ </layer>
+ <layer id="2" name="house" width="64" height="64">
+  <data encoding="base64" compression="zlib">
+   eJzt1jVsUAEUhtFXoGXEXXasSlt0weqCzrgVmXFrgYQNd0nYcJcZd5lxlxm3w8ROh8LL/ZKz33+7SRJFURRFUfRvlZ2ZJDnkkkc+BfSnkCKKGcBABjGYIQzNbOrrG1+JDaWUUU4FlVRRTQ21jGYMYxnHeCakYP9EGyYxmSlMZRrTmcFMZjGbOuYwl3nMT8H+BTYsZBGLWcJSlrGcFaxkFfU0sJo1rE3B/vU2bGAjm9jMFrayje3sYCe72M0e9rIvBfsP2HCQQxzmCEc5xnFOcJJTnOYMZznH+RTsv2DDRS5xmStc5RrXucFNbnGbO9zlHvdTsP+BDQ95xGOe8JRnPOcFL3nFa97wlne8T8H+DzZ85BOf+cJXvvGdH/z8vTMrSTJoRnNakJnV1Nc3vlY2tKYNbWlHezrQkU50pgtd6UZ3etAzBfvXtUySXnb0pg996Uc2OeSSRz4F9KeQIoqpy/ATZDT1ir9vv/3D7BjOCEYyihJKKaOcCiqpopoaaqm3veE/3h9FURRFURRFURRFURRFURRFURRFURRFURRFURRFURRF0Z9+AX2fX+M=
+  </data>
+ </layer>
+</map>

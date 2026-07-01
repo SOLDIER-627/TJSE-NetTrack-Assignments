@@ -1,0 +1,33 @@
+[submodule "Second_year_second_semester/期末复习资料"]
+	path = Second_year_second_semester/期末复习资料
+	url = git@github.com:SOLDIER-627/TJSE-Sophomore-Spring-Final-Review.git
+[submodule "Second_year_second_semester/操作系统"]
+	path = Second_year_second_semester/操作系统
+	url = git@github.com:SOLDIER-627/TJSE-Operating-Systems-Coursework.git
+[submodule "Second_year_second_semester/人工智能导论"]
+	path = Second_year_second_semester/人工智能导论
+	url = git@github.com:SOLDIER-627/TJSE-Intro-to-AI-Coursework.git
+[submodule "Second_year_second_semester/用户交互技术"]
+	path = Second_year_second_semester/用户交互技术
+	url = git@github.com:SOLDIER-627/TJSE-HCI.git
+[submodule "Third_year_first_semester/分布式系统"]
+	path = Third_year_first_semester/分布式系统
+	url = git@github.com:SOLDIER-627/TJSE-Distributed-Systems-Coursework.git
+[submodule "Third_year_first_semester/微服务架构/TJSE-Microservices-CourseProject"]
+	path = Third_year_first_semester/微服务架构/TJSE-Microservices-CourseProject
+	url = git@github.com:SOLDIER-627/TJSE-Microservices-CourseProject.git
+[submodule "Third_year_first_semester/微服务架构/TJSE-Microservices-Personal-Project"]
+	path = Third_year_first_semester/微服务架构/TJSE-Microservices-Personal-Project
+	url = git@github.com:SOLDIER-627/TJSE-Microservices-Personal-Project.git
+[submodule "Third_year_first_semester/统计分析与建模"]
+	path = Third_year_first_semester/统计分析与建模
+	url = git@github.com:SOLDIER-627/TJSE-Statistical-Analysis-and-Modeling-Coursework.git
+[submodule "Third_year_second_semester/大型数据库系统管理"]
+	path = Third_year_second_semester/大型数据库系统管理
+	url = git@github.com:SOLDIER-627/TJSE-Advanced-Database-Systems-Coursework.git
+[submodule "Third_year_second_semester/信息安全基础"]
+	path = Third_year_second_semester/信息安全基础
+	url = git@github.com:SOLDIER-627/TJSE-Information-Security-Coursework.git
+[submodule "Third_year_second_semester/专业方向综合项目"]
+	path = Third_year_second_semester/专业方向综合项目
+	url = git@github.com:SOLDIER-627/TJSE-Professional-Project-AITutor.git

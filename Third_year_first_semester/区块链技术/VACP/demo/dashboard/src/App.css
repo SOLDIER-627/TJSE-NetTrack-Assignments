@@ -1,0 +1,507 @@
+.App {
+  min-height: 100vh;
+  background: #0f172a;
+  padding: 20px;
+}
+
+.App-header {
+  background: #1e293b;
+  padding: 20px 30px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  border: 1px solid #334155;
+}
+
+.App-header h1 {
+  margin: 0;
+  color: #60a5fa;
+  font-size: 2.5em;
+  font-weight: 600;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #cbd5e1;
+}
+
+.status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.status-dot.connected {
+  background: #10b981;
+  box-shadow: 0 0 10px #10b981;
+}
+
+.status-dot.disconnected {
+  background: #f59e0b;
+  box-shadow: 0 0 10px #f59e0b;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.panel {
+  background: #1e293b;
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  border: 1px solid #334155;
+}
+
+.panel h2 {
+  margin-top: 0;
+  color: #f1f5f9;
+  border-bottom: 2px solid #3b82f6;
+  padding-bottom: 10px;
+  font-size: 1.3em;
+}
+
+.network-panel,
+.fund-flow-panel {
+  grid-column: 1 / -1;
+}
+
+.user-actions-panel {
+  grid-column: 1 / -1;
+  max-height: 500px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 14px;
+  color: #cbd5e1;
+}
+
+.user-address {
+  font-weight: 600;
+  font-family: 'Courier New', monospace;
+  color: #f1f5f9;
+}
+
+.user-balance {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.logout-button {
+  padding: 8px 16px;
+  background: #334155;
+  border: 1px solid #475569;
+  color: #f1f5f9;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.logout-button:hover {
+  background: #475569;
+  border-color: #64748b;
+}
+
+.loading-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #0f172a;
+  color: #60a5fa;
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #334155;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Task List */
+.task-item {
+  padding: 15px;
+  margin: 10px 0;
+  border-left: 4px solid #3b82f6;
+  background: #1e293b;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  transition: all 0.3s ease;
+}
+
+.task-item:hover {
+  background: #334155;
+  transform: translateX(5px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.task-item.executed {
+  border-left-color: #10b981;
+}
+
+.task-item.challenged {
+  border-left-color: #f59e0b;
+}
+
+.task-hash {
+  font-family: 'Courier New', monospace;
+  font-size: 0.9em;
+  color: #94a3b8;
+  word-break: break-all;
+}
+
+/* Challenge Monitor */
+.challenge-item {
+  padding: 15px;
+  margin: 10px 0;
+  border-left: 4px solid #ef4444;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.challenge-item.settled {
+  border-left-color: #10b981;
+}
+
+.jurors-list {
+  margin-top: 10px;
+}
+
+.juror-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  margin: 5px 5px 5px 0;
+  background: #2563eb;
+  color: white;
+  border-radius: 20px;
+  font-size: 0.85em;
+  font-weight: 500;
+}
+
+.vote-count {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #f1f5f9;
+}
+
+/* Event Log */
+.event-log {
+  max-height: 400px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #3b82f6 rgba(255, 255, 255, 0.1);
+}
+
+.event-log::-webkit-scrollbar {
+  width: 6px;
+}
+
+.event-log::-webkit-scrollbar-track {
+  background: #1e293b;
+  border-radius: 3px;
+}
+
+.event-log::-webkit-scrollbar-thumb {
+  background: #3b82f6;
+  border-radius: 3px;
+}
+
+.event-item {
+  padding: 10px;
+  margin: 5px 0;
+  border-radius: 8px;
+  font-size: 0.9em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+.event-item:hover {
+  transform: scale(1.02);
+}
+
+.event-item.info {
+  background: rgba(59, 130, 246, 0.2);
+  border-left: 3px solid #3b82f6;
+}
+
+.event-item.success {
+  background: rgba(16, 185, 129, 0.2);
+  border-left: 3px solid #10b981;
+}
+
+.event-item.warning {
+  background: rgba(245, 158, 11, 0.2);
+  border-left: 3px solid #f59e0b;
+}
+
+.event-item.error {
+  background: rgba(239, 68, 68, 0.2);
+  border-left: 3px solid #ef4444;
+}
+
+.event-timestamp {
+  font-size: 0.8em;
+  color: #94a3b8;
+  margin-right: 10px;
+}
+
+/* 论坛导航样式 */
+.forum-nav {
+  display: flex;
+  gap: 10px;
+  margin-right: 20px;
+}
+
+.forum-nav button {
+  background: #334155;
+  border: 1px solid #475569;
+  color: #f1f5f9;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.forum-nav button:hover {
+  background: #475569;
+  border-color: #64748b;
+}
+
+.forum-nav button.active {
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+/* 论坛容器样式 */
+.forum-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.forum-main {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 30px;
+  align-items: start;
+}
+
+.forum-content {
+  min-width: 0;
+}
+
+.forum-sidebar {
+  position: sticky;
+  top: 20px;
+}
+
+.sidebar-section {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.sidebar-section h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: #f1f5f9;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+/* 状态卡片样式 */
+.status-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.status-card {
+  background: #334155;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  padding: 15px;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.status-card:hover {
+  background: #475569;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.status-number {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #60a5fa;
+  margin-bottom: 5px;
+}
+
+.status-label {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+/* 论坛头部样式 */
+.forum-header {
+  text-align: center;
+  margin-bottom: 40px;
+  padding: 40px 0;
+  background: #1e293b;
+  border-radius: 12px;
+  border: 1px solid #334155;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.forum-header h2 {
+  margin: 0 0 10px 0;
+  font-size: 2rem;
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+.forum-description {
+  color: #cbd5e1;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+/* 紧凑版UserActions样式 */
+.user-actions.compact .tabs {
+  display: none;
+}
+
+.user-actions.compact .tab-content {
+  display: block !important;
+}
+
+.user-actions.compact .form-section {
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+.user-actions.compact .form-section h3 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.user-actions.compact .action-button {
+  width: 100%;
+  padding: 10px;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .App-header h1 {
+    font-size: 1.8em;
+  }
+
+  .forum-nav {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .forum-nav button {
+    font-size: 0.85rem;
+    padding: 6px 12px;
+  }
+
+  .forum-main {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .forum-sidebar {
+    position: static;
+  }
+
+  .status-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .forum-header {
+    padding: 30px 20px;
+  }
+
+  .forum-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .forum-description {
+    font-size: 1rem;
+  }
+}
+

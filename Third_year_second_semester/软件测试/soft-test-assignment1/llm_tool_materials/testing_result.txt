@@ -1,0 +1,55 @@
+(base) G:\Third_year_second_semester\SoftwareTesting\soft-test-assignment1>pytest tests/test_validator_llm.py -v --cov=whitebox_target --cov-report=term-missing
+===================================================================== test session starts ======================================================================
+platform win32 -- Python 3.11.7, pytest-7.4.0, pluggy-1.6.0 -- G:\Anaconda3\python.exe
+cachedir: .pytest_cache
+rootdir: G:\Third_year_second_semester\SoftwareTesting\soft-test-assignment1
+plugins: anyio-4.2.0, cov-7.1.0
+collected 36 items                                                                                                                                              
+
+tests/test_validator_llm.py::TestValidateEmail::test_validate_email[user@example.com-True] PASSED                                                         [  2%] 
+tests/test_validator_llm.py::TestValidateEmail::test_validate_email[  user@example.com  -True] PASSED                                                     [  5%]
+tests/test_validator_llm.py::TestValidateEmail::test_validate_email[-False] PASSED                                                                        [  8%] 
+tests/test_validator_llm.py::TestValidateEmail::test_validate_email[None-False] PASSED                                                                    [ 11%] 
+tests/test_validator_llm.py::TestValidateEmail::test_validate_email[123-False] PASSED                                                                     [ 13%] 
+tests/test_validator_llm.py::TestValidateEmail::test_validate_email[userexample.com-False] PASSED                                                         [ 16%] 
+tests/test_validator_llm.py::TestValidateEmail::test_validate_email[@example.com-False] PASSED                                                            [ 19%] 
+tests/test_validator_llm.py::TestValidateEmail::test_validate_email[user@-False] PASSED                                                                   [ 22%] 
+tests/test_validator_llm.py::TestValidateEmail::test_validate_email[user@examplecom-False] PASSED                                                         [ 25%] 
+tests/test_validator_llm.py::TestValidatePhone::test_validate_phone[13800138000-True] PASSED                                                              [ 27%] 
+tests/test_validator_llm.py::TestValidatePhone::test_validate_phone[+8613800138000-True] PASSED                                                           [ 30%] 
+tests/test_validator_llm.py::TestValidatePhone::test_validate_phone[+86 138-0013-8000-True] PASSED                                                        [ 33%]
+tests/test_validator_llm.py::TestValidatePhone::test_validate_phone[-False] PASSED                                                                        [ 36%] 
+tests/test_validator_llm.py::TestValidatePhone::test_validate_phone[None-False] PASSED                                                                    [ 38%] 
+tests/test_validator_llm.py::TestValidatePhone::test_validate_phone[13800138000-False] PASSED                                                             [ 41%] 
+tests/test_validator_llm.py::TestValidatePhone::test_validate_phone[1380013800-False] PASSED                                                              [ 44%] 
+tests/test_validator_llm.py::TestValidatePhone::test_validate_phone[1380013800a-False] PASSED                                                             [ 47%] 
+tests/test_validator_llm.py::TestClamp::test_clamp[5.0-0.0-10.0-5.0-None] PASSED                                                                          [ 50%] 
+tests/test_validator_llm.py::TestClamp::test_clamp[-5.0-0.0-10.0-0.0-None] PASSED                                                                         [ 52%] 
+tests/test_validator_llm.py::TestClamp::test_clamp[15.0-0.0-10.0-10.0-None] PASSED                                                                        [ 55%] 
+tests/test_validator_llm.py::TestClamp::test_clamp[0.0-0.0-10.0-0.0-None] PASSED                                                                          [ 58%]
+tests/test_validator_llm.py::TestClamp::test_clamp[10.0-0.0-10.0-10.0-None] PASSED                                                                        [ 61%] 
+tests/test_validator_llm.py::TestClamp::test_clamp[-5.0--10.0--1.0--5.0-None] PASSED                                                                      [ 63%] 
+tests/test_validator_llm.py::TestClamp::test_clamp[5.0-10.0-0.0-None-ValueError] PASSED                                                                   [ 66%] 
+tests/test_validator_llm.py::TestParsePositiveInt::test_parse_positive_int[42-42] PASSED                                                                  [ 69%] 
+tests/test_validator_llm.py::TestParsePositiveInt::test_parse_positive_int[  42  -42] PASSED                                                              [ 72%] 
+tests/test_validator_llm.py::TestParsePositiveInt::test_parse_positive_int[1-1] PASSED                                                                    [ 75%] 
+tests/test_validator_llm.py::TestParsePositiveInt::test_parse_positive_int[2147483647-2147483647] PASSED                                                  [ 77%] 
+tests/test_validator_llm.py::TestParsePositiveInt::test_parse_positive_int[-None] PASSED                                                                  [ 80%] 
+tests/test_validator_llm.py::TestParsePositiveInt::test_parse_positive_int[None-None] PASSED                                                              [ 83%] 
+tests/test_validator_llm.py::TestParsePositiveInt::test_parse_positive_int[42-None] PASSED                                                                [ 86%] 
+tests/test_validator_llm.py::TestParsePositiveInt::test_parse_positive_int[   -None] PASSED                                                               [ 88%] 
+tests/test_validator_llm.py::TestParsePositiveInt::test_parse_positive_int[abc-None] PASSED                                                               [ 91%] 
+tests/test_validator_llm.py::TestParsePositiveInt::test_parse_positive_int[3.14-None] PASSED                                                              [ 94%] 
+tests/test_validator_llm.py::TestParsePositiveInt::test_parse_positive_int[0-None] PASSED                                                                 [ 97%] 
+tests/test_validator_llm.py::TestParsePositiveInt::test_parse_positive_int[-5-None] PASSED                                                                [100%] 
+
+======================================================================== tests coverage ======================================================================== 
+_______________________________________________________ coverage: platform win32, python 3.11.7-final-0 ________________________________________________________ 
+
+Name                           Stmts   Miss  Cover   Missing
+------------------------------------------------------------
+whitebox_target\__init__.py        0      0   100%
+whitebox_target\validator.py      42      0   100%
+------------------------------------------------------------
+TOTAL                             42      0   100%
+====================================================================== 36 passed in 0.13s ====================================================================== 

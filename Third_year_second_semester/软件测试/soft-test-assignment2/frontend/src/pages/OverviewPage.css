@@ -1,0 +1,20 @@
+.charts-section {
+  margin-bottom: 1.5rem;
+}
+
+.llm-badge {
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.llm-badge.llm-on {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.llm-badge.llm-off {
+  background: #f1f5f9;
+  color: #64748b;
+}

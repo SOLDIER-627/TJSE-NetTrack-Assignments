@@ -1,0 +1,214 @@
+{
+  "meta": {
+    "generated_at": "2026-04-16T17:41:16",
+    "project_root": "E:\\Homework\\SoftwareTest\\Assignment1\\soft-test-assignment1",
+    "module_path": "E:\\Homework\\SoftwareTest\\Assignment1\\soft-test-assignment1\\whitebox_target\\validator.py",
+    "module_import": "whitebox_target.validator",
+    "test_targets": [
+      "tests/test_validator_llm.py"
+    ],
+    "coverage_entry_key": "whitebox_target\\validator.py",
+    "pytest_return_code": 0,
+    "pytest_du_trace_return_code": 0
+  },
+  "statement": {
+    "covered": 42,
+    "total": 42,
+    "coverage_percent": 100.0,
+    "missing_lines": []
+  },
+  "branch": {
+    "covered": 26,
+    "total": 26,
+    "coverage_percent": 100.0,
+    "missing_branches": [],
+    "partial_branches": 0
+  },
+  "condition_lite": {
+    "covered_outcomes": 26,
+    "total_outcomes": 26,
+    "coverage_percent": 100.0
+  },
+  "path_lite": {
+    "observed_paths": 21,
+    "target_paths": 23,
+    "coverage_percent": 91.3,
+    "path_max_tests": 80
+  },
+  "du_lite": {
+    "covered_pairs": 24,
+    "total_pairs": 27,
+    "coverage_percent": 88.89
+  },
+  "functions": [
+    {
+      "name": "clamp",
+      "line_range": {
+        "start": 34,
+        "end": 42
+      },
+      "cyclomatic_complexity": 4,
+      "condition_points": [
+        {
+          "line": 36,
+          "kind": "if",
+          "expr": "min_val > max_val"
+        },
+        {
+          "line": 38,
+          "kind": "if",
+          "expr": "value < min_val"
+        },
+        {
+          "line": 40,
+          "kind": "if",
+          "expr": "value > max_val"
+        }
+      ],
+      "condition": {
+        "covered_outcomes": 6,
+        "total_outcomes": 6,
+        "coverage_percent": 100.0
+      },
+      "path": {
+        "target_paths": 4,
+        "observed_paths": 5,
+        "coverage_percent": 100.0
+      },
+      "du": {
+        "covered_pairs": 9,
+        "total_pairs": 9,
+        "coverage_percent": 100.0
+      }
+    },
+    {
+      "name": "parse_positive_int",
+      "line_range": {
+        "start": 45,
+        "end": 61
+      },
+      "cyclomatic_complexity": 6,
+      "condition_points": [
+        {
+          "line": 50,
+          "kind": "if",
+          "expr": "not s or not isinstance(s, str)"
+        },
+        {
+          "line": 53,
+          "kind": "if",
+          "expr": "not s"
+        },
+        {
+          "line": 59,
+          "kind": "if",
+          "expr": "n <= 0"
+        }
+      ],
+      "condition": {
+        "covered_outcomes": 6,
+        "total_outcomes": 6,
+        "coverage_percent": 100.0
+      },
+      "path": {
+        "target_paths": 6,
+        "observed_paths": 6,
+        "coverage_percent": 100.0
+      },
+      "du": {
+        "covered_pairs": 5,
+        "total_pairs": 6,
+        "coverage_percent": 83.33
+      }
+    },
+    {
+      "name": "validate_email",
+      "line_range": {
+        "start": 7,
+        "end": 19
+      },
+      "cyclomatic_complexity": 8,
+      "condition_points": [
+        {
+          "line": 9,
+          "kind": "if",
+          "expr": "not email or not isinstance(email, str)"
+        },
+        {
+          "line": 12,
+          "kind": "if",
+          "expr": "\"@\" not in email"
+        },
+        {
+          "line": 15,
+          "kind": "if",
+          "expr": "len(parts) != 2 or not parts[0] or not parts[1]"
+        },
+        {
+          "line": 17,
+          "kind": "if",
+          "expr": "\".\" not in parts[1]"
+        }
+      ],
+      "condition": {
+        "covered_outcomes": 8,
+        "total_outcomes": 8,
+        "coverage_percent": 100.0
+      },
+      "path": {
+        "target_paths": 8,
+        "observed_paths": 6,
+        "coverage_percent": 75.0
+      },
+      "du": {
+        "covered_pairs": 5,
+        "total_pairs": 6,
+        "coverage_percent": 83.33
+      }
+    },
+    {
+      "name": "validate_phone",
+      "line_range": {
+        "start": 22,
+        "end": 31
+      },
+      "cyclomatic_complexity": 5,
+      "condition_points": [
+        {
+          "line": 24,
+          "kind": "if",
+          "expr": "not phone or not isinstance(phone, str)"
+        },
+        {
+          "line": 27,
+          "kind": "if",
+          "expr": "s.startswith(\"+86\")"
+        },
+        {
+          "line": 29,
+          "kind": "if",
+          "expr": "len(s) != 11"
+        }
+      ],
+      "condition": {
+        "covered_outcomes": 6,
+        "total_outcomes": 6,
+        "coverage_percent": 100.0
+      },
+      "path": {
+        "target_paths": 5,
+        "observed_paths": 5,
+        "coverage_percent": 100.0
+      },
+      "du": {
+        "covered_pairs": 5,
+        "total_pairs": 6,
+        "coverage_percent": 83.33
+      }
+    }
+  ],
+  "raw_pytest_output": {
+    "coverage_stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.12.7, pytest-7.4.0, pluggy-1.0.0 -- D:\\machineLearning\\anaconda3\\python.exe\ncachedir: .pytest_cache\nrootdir: E:\\Homework\\SoftwareTest\\Assignment1\\soft-test-assignment1\nplugins: cov-4.1.0\ncollecting ... collected 36 items\n\ntests/test_validator_llm.py::TestValidateEmail::test_validate_email[user@example.com-True] PASSED [  2%]\ntests/test_validator_llm.py::TestValidateEmail::test_validate_email[  user@example.com  -True] PASSED [  5%]\ntests/test_validator_llm.py::TestValidateEmail::test_validate_email[-False] PASSED [  8%]\ntests/test_validator_llm.py::TestValidateEmail::test_validate_email[None-False] PASSED [ 11%]\ntests/test_validator_llm.py::TestValidateEmail::test_validate_email[123-False] PASSED [ 13%]\ntests/test_validator_llm.py::TestValidateEmail::test_validate_email[userexample.com-False] PASSED [ 16%]\ntests/test_validator_llm.py::TestValidateEmail::test_validate_email[@example.com-False] PASSED [ 19%]\ntests/test_validator_llm.py::TestValidateEmail::test_validate_email[user@-False] PASSED [ 22%]\ntests/test_validator_llm.py::TestValidateEmail::test_validate_email[user@examplecom-False] PASSED [ 25%]\ntests/test_validator_llm.py::TestValidatePhone::test_validate_phone[13800138000-True] PASSED [ 27%]\ntests/test_validator_llm.py::TestValidatePhone::test_validate_phone[+8613800138000-True] PASSED [ 30%]\ntests/test_validator_llm.py::TestValidatePhone::test_validate_phone[+86 138-0013-8000-True] PASSED [ 33%]\ntests/test_validator_llm.py::TestValidatePhone::test_validate_phone[-False] PASSED [ 36%]\ntests/test_validator_llm.py::TestValidatePhone::test_validate_phone[None-False] PASSED [ 38%]\ntests/test_validator_llm.py::TestValidatePhone::test_validate_phone[13800138000-False] PASSED [ 41%]\ntests/test_validator_llm.py::TestValidatePhone::test_validate_phone[1380013800-False] PASSED [ 44%]\ntests/test_validator_llm.py::TestValidatePhone::test_validate_phone[1380013800a-False] PASSED [ 47%]\ntests/test_validator_llm.py::TestClamp::test_clamp[5.0-0.0-10.0-5.0-None] PASSED [ 50%]\ntests/test_validator_llm.py::TestClamp::test_clamp[-5.0-0.0-10.0-0.0-None] PASSED [ 52%]\ntests/test_validator_llm.py::TestClamp::test_clamp[15.0-0.0-10.0-10.0-None] PASSED [ 55%]\ntests/test_validator_llm.py::TestClamp::test_clamp[0.0-0.0-10.0-0.0-None] PASSED [ 58%]\ntests/test_validator_llm.py::TestClamp::test_clamp[10.0-0.0-10.0-10.0-None] PASSED [ 61%]\ntests/test_validator_llm.py::TestClamp::test_clamp[-5.0--10.0--1.0--5.0-None] PASSED [ 63%]\ntests/test_validator_llm.py::TestClamp::test_clamp[5.0-10.0-0.0-None-ValueError] PASSED [ 66%]\ntests/test_validator_llm.py::TestParsePositiveInt::test_parse_positive_int[42-42] PASSED [ 69%]\ntests/test_validator_llm.py::TestParsePositiveInt::test_parse_positive_int[  42  -42] PASSED [ 72%]\ntests/test_validator_llm.py::TestParsePositiveInt::test_parse_positive_int[1-1] PASSED [ 75%]\ntests/test_validator_llm.py::TestParsePositiveInt::test_parse_positive_int[2147483647-2147483647] PASSED [ 77%]\ntests/test_validator_llm.py::TestParsePositiveInt::test_parse_positive_int[-None] PASSED [ 80%]\ntests/test_validator_llm.py::TestParsePositiveInt::test_parse_positive_int[None-None] PASSED [ 83%]\ntests/test_validator_llm.py::TestParsePositiveInt::test_parse_positive_int[42-None] PASSED [ 86%]\ntests/test_validator_llm.py::TestParsePositiveInt::test_parse_positive_int[   -None] PASSED [ 88%]\ntests/test_validator_llm.py::TestParsePositiveInt::test_parse_positive_int[abc-None] PASSED [ 91%]\ntests/test_validator_llm.py::TestParsePositiveInt::test_parse_positive_int[3.14-None] PASSED [ 94%]\ntests/test_validator_llm.py::TestParsePositiveInt::test_parse_positive_int[0-None] PASSED [ 97%]\ntests/test_validator_llm.py::TestParsePositiveInt::test_parse_positive_int[-5-None] PASSED [100%]\n\n---------- coverage: platform win32, python 3.12.7-final-0 -----------\nName                           Stmts   Miss Branch BrPart  Cover   Missing\n--------------------------------------------------------------------------\nwhitebox_target\\validator.py      42      0     26      0   100%\n--------------------------------------------------------------------------\nTOTAL                             42      0     26      0   100%\nCoverage JSON written to file E:/Homework/SoftwareTest/Assignment1/soft-test-assignment1/llm_tool_materials/.llm_metrics_tmp/coverage_metrics_main.json\n\n\n============================= 36 passed in 0.21s ==============================\n",
+    "coverage_stderr": ""
+  }
+}

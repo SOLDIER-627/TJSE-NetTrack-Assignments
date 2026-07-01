@@ -1,0 +1,138 @@
+{
+  "left_name": "Login_AI_Revised",
+  "right_name": "Login_AI_Raw",
+  "left_module": "E:\\Homework\\SoftwareTest\\Assignment1\\soft-test-assignment1\\login_system\\auth.py",
+  "right_module": "E:\\Homework\\SoftwareTest\\Assignment1\\soft-test-assignment1\\login_system\\auth.py",
+  "metrics": {
+    "statement": {
+      "Login_AI_Revised": {
+        "covered": 58,
+        "total": 58,
+        "coverage_percent": 100.0,
+        "missing_lines": []
+      },
+      "Login_AI_Raw": {
+        "covered": 44,
+        "total": 58,
+        "coverage_percent": 75.86,
+        "missing_lines": [
+          38,
+          51,
+          52,
+          85,
+          91,
+          94,
+          100,
+          108,
+          137,
+          139,
+          148,
+          149,
+          151,
+          156
+        ]
+      },
+      "delta_pp": -24.14
+    },
+    "branch": {
+      "Login_AI_Revised": {
+        "covered": 26,
+        "total": 26,
+        "coverage_percent": 100.0,
+        "missing_branches": [],
+        "partial_branches": 0
+      },
+      "Login_AI_Raw": {
+        "covered": 16,
+        "total": 26,
+        "coverage_percent": 61.54,
+        "missing_branches": [
+          [
+            37,
+            38
+          ],
+          [
+            50,
+            51
+          ],
+          [
+            84,
+            85
+          ],
+          [
+            90,
+            91
+          ],
+          [
+            93,
+            94
+          ],
+          [
+            97,
+            100
+          ],
+          [
+            105,
+            108
+          ],
+          [
+            145,
+            148
+          ],
+          [
+            149,
+            151
+          ],
+          [
+            149,
+            156
+          ]
+        ],
+        "partial_branches": 8
+      },
+      "delta_pp": -38.46
+    },
+    "condition_lite": {
+      "Login_AI_Revised": {
+        "covered_outcomes": 26,
+        "total_outcomes": 26,
+        "coverage_percent": 100.0
+      },
+      "Login_AI_Raw": {
+        "covered_outcomes": 16,
+        "total_outcomes": 26,
+        "coverage_percent": 61.54
+      },
+      "delta_pp": -38.46
+    },
+    "path_lite": {
+      "Login_AI_Revised": {
+        "observed_paths": 20,
+        "target_paths": 21,
+        "coverage_percent": 95.24,
+        "path_max_tests": 80
+      },
+      "Login_AI_Raw": {
+        "observed_paths": 13,
+        "target_paths": 21,
+        "coverage_percent": 61.9,
+        "path_max_tests": 80
+      },
+      "delta_pp": -33.34
+    },
+    "du_lite": {
+      "Login_AI_Revised": {
+        "covered_pairs": 26,
+        "total_pairs": 33,
+        "coverage_percent": 78.79
+      },
+      "Login_AI_Raw": {
+        "covered_pairs": 26,
+        "total_pairs": 33,
+        "coverage_percent": 78.79
+      },
+      "delta_pp": 0.0
+    }
+  },
+  "generated_at": "2026-04-16T20:27:39"
+}

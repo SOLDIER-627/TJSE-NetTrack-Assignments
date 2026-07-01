@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="48" height="27" tilewidth="16" tileheight="16" infinite="0" nextlayerid="3" nextobjectid="1">
+ <tileset firstgid="1" name="TitleButtons." tilewidth="16" tileheight="16" tilecount="1000" columns="25">
+  <image source="TitleButtons..png" width="400" height="655"/>
+ </tileset>
+ <tileset firstgid="1001" name="Intro." tilewidth="16" tileheight="16" tilecount="330" columns="15">
+  <image source="Intro..png" width="240" height="357"/>
+ </tileset>
+ <layer id="1" name="Tile Layer 1" width="48" height="27">
+  <data encoding="base64" compression="zlib">
+   eJztl0tPwkAURlnwzyqC6EoegqzEB8gKX5SuBAX0Z3ua1E3jDHd6J5NJ7JecdPPlTnvJyYSk2WicQAtOoQ2aJH/M68AZdOEcLpr+epfQgz4MYAhXMIJxhW85Nu8aJoJzpb0bmMIt3ME9PCh+A9O8GczhERaWc117S3iCZ3iBV3hTvL9p3gpSWENmOde19w4b2MIHfMJO8f6meXs4wBd8W8517Zn8qJpY/K2a2t/aX01i8FeTGPzVJAZ/NYnBX01i8Pc/37+/qe/f+v5Ni2dW+h7bPR2LvyaP8pQ9PxRPn15q/XX1KI9PL339//Xtm++edA+hvZT2pHsI7aW0J91DaC+lPekeQnsp7Un3EKu/P5BpnkU=
+  </data>
+ </layer>
+ <layer id="2" name="Tile Layer 2" width="48" height="27">
+  <data encoding="base64" compression="zlib">
+   eJztztlSznEAxvG3g9a3neI8ZMtyrsW+XAAVM5YugNBM4QK0UFkuQFGWuoFCSbqBKMpyA0lS0pnPYQfv24mm/5j5fWc+Z8/BE4utXVnEySaHXPLIp4BCNrCRIorZxOY1/PAvlbCFrWyjlO3sYCe72E0Ze9jLPvZHcTZBByingkqqOMghDnOEoxzjOCc4yakIvibrNGeopoZaznJuxeY8F7jIJerW9+KqXeYK9VzlGtdpWLFppIkb3OTWOn9crds000IrbdzhLu100Mk97vOAh5E8TdwjuujmMU/ooZenPOM5L+ijP5qbSRtgkJe84jVDDPOGEd4yyjvGInmZvHHe84EJJvnIJ6aY5jNf+Mq3aG4mbYbvzPKDOX4yzy8WWOQ3S/xhOZKniUtNicXSSCeDTLKIk00OueSRTwGFKVG/DoVCoVAoFAqFQv9DfwH2r0Q0
+  </data>
+ </layer>
+</map>

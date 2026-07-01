@@ -1,0 +1,24 @@
+# Yolo_backend Dependencies
+# AI Video Processing Service for PE Teaching Platform
+
+# ================= Core Dependencies =================
+# Web Framework
+fastapi>=0.100.0
+uvicorn[standard]>=0.23.0
+python-multipart>=0.0.9
+
+# ================= YOLO Model =================
+# Ultralytics YOLOv8 (includes torch dependency)
+ultralytics>=8.0.0
+
+# ================= Image Processing =================
+opencv-python>=4.8.0
+numpy>=1.24.0
+
+# ================= HTTP Client =================
+# 用于把处理后的视频上传到 Supabase Storage
+requests>=2.31.0
+
+# ================= Optional =================
+# For video encoding/decoding optimization
+# ffmpeg-python>=0.2.0

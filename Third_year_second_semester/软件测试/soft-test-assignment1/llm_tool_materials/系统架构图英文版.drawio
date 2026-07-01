@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Whitebox Testing Pipeline" id="amVxIkZE7CNAbdj3ZRhh">
+    <mxGraphModel dx="1200" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <mxCell id="LLM_A_NODE" parent="1" style="shape=cloud;whiteSpace=wrap;html=1;strokeWidth=2;fontStyle=1;fontSize=13;fillColor=#ffffff;strokeColor=#6c8ebf;fontColor=#336699;" value="LLM-A (Planner)&lt;br&gt;Structured Test Planning" vertex="1">
+          <mxGeometry height="80" width="180" x="430" y="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="LLM_B_NODE" parent="1" style="shape=cloud;whiteSpace=wrap;html=1;strokeWidth=2;fontStyle=1;fontSize=13;fillColor=#ffffff;strokeColor=#6c8ebf;fontColor=#336699;" value="LLM-B (Generator)&lt;br&gt;Test Case Generation" vertex="1">
+          <mxGeometry height="80" width="180" x="667" y="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="w_bphWayiBeY6jMgB9vC-18" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;fontStyle=1;fontSize=14;fillColor=#dae8fc;strokeColor=#6c8ebf;opacity=50;" value="Input: Requirements &amp; &lt;br&gt;Target Module Code" vertex="1">
+          <mxGeometry height="70" width="180" x="30" y="160" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="w_bphWayiBeY6jMgB9vC-19" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=1.5;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;opacity=50;" value="prepare: &lt;br&gt;Generate Base Prompt" vertex="1">
+          <mxGeometry height="70" width="150" x="240" y="160" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="w_bphWayiBeY6jMgB9vC-20" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=1.5;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;opacity=50;" value="plan-prompt: &lt;br&gt;Invoke Planner Model" vertex="1">
+          <mxGeometry height="70" width="150" x="445" y="160" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="w_bphWayiBeY6jMgB9vC-21" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=1.5;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;opacity=50;" value="generate: &lt;br&gt;Invoke Generator Model" vertex="1">
+          <mxGeometry height="70" width="160" x="677" y="160" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="w_bphWayiBeY6jMgB9vC-22" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=1.5;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;opacity=50;" value="build-tests: &lt;br&gt;Generate pytest Scripts" vertex="1">
+          <mxGeometry height="70" width="160" x="30" y="330" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="w_bphWayiBeY6jMgB9vC-23" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=1.5;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;opacity=50;" value="pytest Execution" vertex="1">
+          <mxGeometry height="70" width="130" x="230" y="330" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="w_bphWayiBeY6jMgB9vC-24" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=1.5;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;opacity=50;" value="measure-metrics: &lt;br&gt;5-Metric Stats (Lite)" vertex="1">
+          <mxGeometry height="70" width="150" x="390" y="330" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="w_bphWayiBeY6jMgB9vC-25" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=1.5;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;opacity=50;" value="compare-metrics: &lt;br&gt;Multi-scheme Comparison" vertex="1">
+          <mxGeometry height="70" width="170" x="560" y="330" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="w_bphWayiBeY6jMgB9vC-26" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;fontStyle=1;fontSize=14;fillColor=#dae8fc;strokeColor=#6c8ebf;opacity=50;" value="Archive Output: &lt;br&gt;JSON &amp; MD Reports" vertex="1">
+          <mxGeometry height="70" width="170" x="760" y="330" as="geometry" />
+        </mxCell>
+
+        <mxCell id="EDGE_TO_LLMA" edge="1" parent="1" source="w_bphWayiBeY6jMgB9vC-20" target="LLM_A_NODE" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7EA6E0;strokeWidth=2;dashed=1;startArrow=classic;endArrow=classic;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="EDGE_TO_LLMB" edge="1" parent="1" source="w_bphWayiBeY6jMgB9vC-21" target="LLM_B_NODE" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7EA6E0;strokeWidth=2;dashed=1;startArrow=classic;endArrow=classic;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="w_bphWayiBeY6jMgB9vC-27" edge="1" parent="1" source="w_bphWayiBeY6jMgB9vC-18" target="w_bphWayiBeY6jMgB9vC-19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7EA6E0;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_bphWayiBeY6jMgB9vC-28" edge="1" parent="1" source="w_bphWayiBeY6jMgB9vC-19" target="w_bphWayiBeY6jMgB9vC-20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7EA6E0;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_bphWayiBeY6jMgB9vC-29" edge="1" parent="1" source="w_bphWayiBeY6jMgB9vC-20" target="w_bphWayiBeY6jMgB9vC-21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7EA6E0;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_bphWayiBeY6jMgB9vC-30" edge="1" parent="1" source="w_bphWayiBeY6jMgB9vC-21" target="w_bphWayiBeY6jMgB9vC-22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7EA6E0;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="850" y="195" />
+              <mxPoint x="850" y="280" />
+              <mxPoint x="110" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="w_bphWayiBeY6jMgB9vC-31" edge="1" parent="1" source="w_bphWayiBeY6jMgB9vC-22" target="w_bphWayiBeY6jMgB9vC-23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7EA6E0;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_bphWayiBeY6jMgB9vC-32" edge="1" parent="1" source="w_bphWayiBeY6jMgB9vC-23" target="w_bphWayiBeY6jMgB9vC-24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7EA6E0;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_bphWayiBeY6jMgB9vC-33" edge="1" parent="1" source="w_bphWayiBeY6jMgB9vC-24" target="w_bphWayiBeY6jMgB9vC-25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7EA6E0;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_bphWayiBeY6jMgB9vC-34" edge="1" parent="1" source="w_bphWayiBeY6jMgB9vC-25" target="w_bphWayiBeY6jMgB9vC-26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7EA6E0;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

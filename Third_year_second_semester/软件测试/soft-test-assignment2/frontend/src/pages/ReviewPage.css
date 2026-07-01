@@ -1,0 +1,141 @@
+.review-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.suggestions-panel {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 8px;
+}
+
+.suggestions-panel h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  color: #0369a1;
+}
+
+.overall-assessment {
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  background: #fff;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  color: #334155;
+}
+
+.suggestions-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.suggestion-item {
+  display: grid;
+  grid-template-columns: auto auto auto 1fr;
+  gap: 0.5rem;
+  align-items: start;
+  padding: 0.75rem;
+  background: #fff;
+  border-radius: 6px;
+  border-left: 3px solid;
+}
+
+.suggestion-item.severity-high {
+  border-left-color: #dc2626;
+}
+
+.suggestion-item.severity-medium {
+  border-left-color: #f59e0b;
+}
+
+.suggestion-item.severity-low {
+  border-left-color: #10b981;
+}
+
+.suggestion-severity {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.suggestion-type {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.suggestion-target {
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: #475569;
+}
+
+.suggestion-desc {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #334155;
+  grid-column: 1 / -1;
+}
+
+.review-card header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.edit-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.edit-field label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.edit-field input,
+.edit-field textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  font-size: 0.875rem;
+}
+
+.steps-editor {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.step-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.step-row input {
+  flex: 1;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}

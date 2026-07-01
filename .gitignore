@@ -1,0 +1,8 @@
+.DS_Store
+Thumbs.db
+
+# Local notes
+*.tmp
+*.log
+
+# Large generated outputs can be added manually when needed.

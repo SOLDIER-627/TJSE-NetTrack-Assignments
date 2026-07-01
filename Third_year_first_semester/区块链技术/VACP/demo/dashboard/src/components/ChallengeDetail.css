@@ -1,0 +1,353 @@
+.challenge-detail-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  color: #f1f5f9;
+}
+
+.challenge-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #334155;
+}
+
+.back-btn {
+  background: #334155;
+  border: 1px solid #475569;
+  color: #f1f5f9;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.back-btn:hover {
+  background: #475569;
+}
+
+.challenge-detail-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  color: #f59e0b;
+  font-weight: 600;
+}
+
+.challenge-card {
+  background: #1e293b;
+  backdrop-filter: blur(10px);
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 30px;
+}
+
+.challenge-info,
+.related-post,
+.voting-progress,
+.juror-info {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #334155;
+}
+
+.challenge-info:last-child,
+.related-post:last-child,
+.voting-progress:last-child,
+.juror-info:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.challenge-info h3,
+.related-post h3,
+.voting-progress h3,
+.juror-info h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #f1f5f9;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: #334155;
+  border-radius: 8px;
+}
+
+.info-item label {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.info-item span {
+  color: #f1f5f9;
+  font-weight: 600;
+}
+
+.status-0 {
+  color: #f59e0b;
+}
+
+.status-1 {
+  color: #3b82f6;
+}
+
+.status-2 {
+  color: #10b981;
+}
+
+.post-preview {
+  background: #334155;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.post-preview p {
+  margin: 0 0 15px 0;
+  line-height: 1.6;
+  color: #f1f5f9;
+}
+
+.post-meta {
+  display: flex;
+  gap: 20px;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.vote-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.vote-count {
+  text-align: center;
+  padding: 20px;
+  background: #334155;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.vote-count:hover {
+  background: #475569;
+  transform: translateY(-2px);
+}
+
+.vote-count .count {
+  display: block;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #60a5fa;
+  margin-bottom: 8px;
+}
+
+.vote-count .label {
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.juror-info p {
+  color: #94a3b8;
+  margin-bottom: 15px;
+}
+
+.jurors-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.juror-item {
+  background: #334155;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  padding: 12px;
+  font-family: 'Courier New', monospace;
+  color: #f1f5f9;
+  transition: all 0.2s ease;
+}
+
+.juror-item:hover {
+  background: #475569;
+}
+
+.current-user-badge {
+  background: #3b82f6;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* 投票操作样式 */
+.voting-actions {
+  margin-top: 25px;
+  padding: 20px;
+  background: rgba(37, 99, 235, 0.1);
+  border: 1px solid rgba(37, 99, 235, 0.3);
+  border-radius: 8px;
+}
+
+.voting-actions h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: #60a5fa;
+}
+
+.voting-actions p {
+  margin-bottom: 15px;
+  color: #94a3b8;
+}
+
+.vote-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.vote-btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex: 1;
+  font-weight: 600;
+}
+
+.vote-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.vote-challenger {
+  background: #f59e0b;
+  color: white;
+}
+
+.vote-challenger:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(239, 68, 68, 0.3);
+}
+
+.vote-submitter {
+  background: #10b981;
+  color: white;
+}
+
+.vote-submitter:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+}
+
+/* 结算操作样式 */
+.settlement-actions {
+  margin-top: 25px;
+  padding: 20px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 8px;
+}
+
+.settlement-actions h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: #10b981;
+}
+
+.settlement-actions p {
+  margin-bottom: 15px;
+  color: #94a3b8;
+}
+
+.settle-btn {
+  background: #10b981;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 600;
+}
+
+.settle-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+}
+
+.settle-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 状态消息样式 */
+.status-message {
+  margin-top: 25px;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.status-message h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.status-message.settled {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.status-message.settled h3 {
+  color: #10b981;
+}
+
+@media (max-width: 768px) {
+  .challenge-detail-container {
+    padding: 15px;
+  }
+
+  .challenge-detail-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .challenge-card {
+    padding: 20px;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vote-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .post-meta {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

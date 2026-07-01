@@ -1,0 +1,263 @@
+{
+  "meta": {
+    "generated_at": "2026-04-16T20:24:32",
+    "project_root": "E:\\Homework\\SoftwareTest\\Assignment1\\soft-test-assignment1",
+    "module_path": "E:\\Homework\\SoftwareTest\\Assignment1\\soft-test-assignment1\\login_system\\auth.py",
+    "module_import": "login_system.auth",
+    "test_targets": [
+      "tests/test_login_auth_manual_baseline.py"
+    ],
+    "coverage_entry_key": "login_system\\auth.py",
+    "pytest_return_code": 0,
+    "pytest_du_trace_return_code": 0
+  },
+  "statement": {
+    "covered": 58,
+    "total": 58,
+    "coverage_percent": 100.0,
+    "missing_lines": []
+  },
+  "branch": {
+    "covered": 26,
+    "total": 26,
+    "coverage_percent": 100.0,
+    "missing_branches": [],
+    "partial_branches": 0
+  },
+  "condition_lite": {
+    "covered_outcomes": 26,
+    "total_outcomes": 26,
+    "coverage_percent": 100.0
+  },
+  "path_lite": {
+    "observed_paths": 17,
+    "target_paths": 21,
+    "coverage_percent": 80.95,
+    "path_max_tests": 80
+  },
+  "du_lite": {
+    "covered_pairs": 33,
+    "total_pairs": 33,
+    "coverage_percent": 100.0
+  },
+  "functions": [
+    {
+      "name": "get_user_info",
+      "line_range": {
+        "start": 142,
+        "end": 156
+      },
+      "cyclomatic_complexity": 3,
+      "condition_points": [
+        {
+          "line": 145,
+          "kind": "if",
+          "expr": "not valid"
+        },
+        {
+          "line": 149,
+          "kind": "if",
+          "expr": "user"
+        }
+      ],
+      "condition": {
+        "covered_outcomes": 4,
+        "total_outcomes": 4,
+        "coverage_percent": 100.0
+      },
+      "path": {
+        "target_paths": 3,
+        "observed_paths": 2,
+        "coverage_percent": 66.67
+      },
+      "du": {
+        "covered_pairs": 7,
+        "total_pairs": 7,
+        "coverage_percent": 100.0
+      }
+    },
+    {
+      "name": "is_admin",
+      "line_range": {
+        "start": 130,
+        "end": 139
+      },
+      "cyclomatic_complexity": 1,
+      "condition_points": [],
+      "condition": {
+        "covered_outcomes": 0,
+        "total_outcomes": 0,
+        "coverage_percent": 0.0
+      },
+      "path": {
+        "target_paths": 1,
+        "observed_paths": 2,
+        "coverage_percent": 100.0
+      },
+      "du": {
+        "covered_pairs": 1,
+        "total_pairs": 1,
+        "coverage_percent": 100.0
+      }
+    },
+    {
+      "name": "login",
+      "line_range": {
+        "start": 22,
+        "end": 70
+      },
+      "cyclomatic_complexity": 7,
+      "condition_points": [
+        {
+          "line": 37,
+          "kind": "if",
+          "expr": "not username or not password"
+        },
+        {
+          "line": 42,
+          "kind": "if",
+          "expr": "FAILED_ATTEMPTS.get(username, 0) >= 5 or not user_exists(username)"
+        },
+        {
+          "line": 50,
+          "kind": "if",
+          "expr": "not user"
+        },
+        {
+          "line": 55,
+          "kind": "if",
+          "expr": "not verify_password(username, password)"
+        }
+      ],
+      "condition": {
+        "covered_outcomes": 8,
+        "total_outcomes": 8,
+        "coverage_percent": 100.0
+      },
+      "path": {
+        "target_paths": 7,
+        "observed_paths": 6,
+        "coverage_percent": 85.71
+      },
+      "du": {
+        "covered_pairs": 13,
+        "total_pairs": 13,
+        "coverage_percent": 100.0
+      }
+    },
+    {
+      "name": "logout",
+      "line_range": {
+        "start": 103,
+        "end": 108
+      },
+      "cyclomatic_complexity": 2,
+      "condition_points": [
+        {
+          "line": 105,
+          "kind": "if",
+          "expr": "token in SESSIONS"
+        }
+      ],
+      "condition": {
+        "covered_outcomes": 2,
+        "total_outcomes": 2,
+        "coverage_percent": 100.0
+      },
+      "path": {
+        "target_paths": 2,
+        "observed_paths": 1,
+        "coverage_percent": 50.0
+      },
+      "du": {
+        "covered_pairs": 2,
+        "total_pairs": 2,
+        "coverage_percent": 100.0
+      }
+    },
+    {
+      "name": "register",
+      "line_range": {
+        "start": 73,
+        "end": 100
+      },
+      "cyclomatic_complexity": 6,
+      "condition_points": [
+        {
+          "line": 84,
+          "kind": "if",
+          "expr": "not validate_username(username)"
+        },
+        {
+          "line": 87,
+          "kind": "if",
+          "expr": "not validate_email(email)"
+        },
+        {
+          "line": 90,
+          "kind": "if",
+          "expr": "not validate_password(password)"
+        },
+        {
+          "line": 93,
+          "kind": "if",
+          "expr": "user_exists(username)"
+        },
+        {
+          "line": 97,
+          "kind": "if",
+          "expr": "create_user(username, email, password)"
+        }
+      ],
+      "condition": {
+        "covered_outcomes": 10,
+        "total_outcomes": 10,
+        "coverage_percent": 100.0
+      },
+      "path": {
+        "target_paths": 6,
+        "observed_paths": 5,
+        "coverage_percent": 83.33
+      },
+      "du": {
+        "covered_pairs": 7,
+        "total_pairs": 7,
+        "coverage_percent": 100.0
+      }
+    },
+    {
+      "name": "validate_session",
+      "line_range": {
+        "start": 111,
+        "end": 127
+      },
+      "cyclomatic_complexity": 2,
+      "condition_points": [
+        {
+          "line": 118,
+          "kind": "if",
+          "expr": "token not in SESSIONS"
+        }
+      ],
+      "condition": {
+        "covered_outcomes": 2,
+        "total_outcomes": 2,
+        "coverage_percent": 100.0
+      },
+      "path": {
+        "target_paths": 2,
+        "observed_paths": 2,
+        "coverage_percent": 100.0
+      },
+      "du": {
+        "covered_pairs": 3,
+        "total_pairs": 3,
+        "coverage_percent": 100.0
+      }
+    }
+  ],
+  "raw_pytest_output": {
+    "coverage_stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.12.7, pytest-7.4.0, pluggy-1.0.0 -- D:\\machineLearning\\anaconda3\\python.exe\ncachedir: .pytest_cache\nrootdir: E:\\Homework\\SoftwareTest\\Assignment1\\soft-test-assignment1\nplugins: cov-4.1.0\ncollecting ... collected 18 items\n\ntests/test_login_auth_manual_baseline.py::TestLogin::test_empty_username_or_password_returns_false PASSED [  5%]\ntests/test_login_auth_manual_baseline.py::TestLogin::test_nonexistent_user_raises_login_error PASSED [ 11%]\ntests/test_login_auth_manual_baseline.py::TestLogin::test_too_many_failed_attempts_raises_login_error PASSED [ 16%]\ntests/test_login_auth_manual_baseline.py::TestLogin::test_get_user_none_branch_increments_attempts PASSED [ 22%]\ntests/test_login_auth_manual_baseline.py::TestLogin::test_wrong_password_increments_attempts PASSED [ 27%]\ntests/test_login_auth_manual_baseline.py::TestLogin::test_successful_login_creates_session_and_resets_attempts PASSED [ 33%]\ntests/test_login_auth_manual_baseline.py::TestRegister::test_invalid_username PASSED [ 38%]\ntests/test_login_auth_manual_baseline.py::TestRegister::test_invalid_email PASSED [ 44%]\ntests/test_login_auth_manual_baseline.py::TestRegister::test_weak_password PASSED [ 50%]\ntests/test_login_auth_manual_baseline.py::TestRegister::test_existing_user PASSED [ 55%]\ntests/test_login_auth_manual_baseline.py::TestRegister::test_create_user_success PASSED [ 61%]\ntests/test_login_auth_manual_baseline.py::TestRegister::test_create_user_failure_path PASSED [ 66%]\ntests/test_login_auth_manual_baseline.py::TestSessionAndInfo::test_logout_true_and_false_paths PASSED [ 72%]\ntests/test_login_auth_manual_baseline.py::TestSessionAndInfo::test_validate_session_true_and_false_paths PASSED [ 77%]\ntests/test_login_auth_manual_baseline.py::TestSessionAndInfo::test_is_admin_true_and_false_paths PASSED [ 83%]\ntests/test_login_auth_manual_baseline.py::TestSessionAndInfo::test_get_user_info_invalid_token PASSED [ 88%]\ntests/test_login_auth_manual_baseline.py::TestSessionAndInfo::test_get_user_info_valid_token_returns_payload PASSED [ 94%]\ntests/test_login_auth_manual_baseline.py::TestSessionAndInfo::test_get_user_info_when_user_missing_returns_none PASSED [100%]\n\n---------- coverage: platform win32, python 3.12.7-final-0 -----------\nName                   Stmts   Miss Branch BrPart  Cover   Missing\n------------------------------------------------------------------\nlogin_system\\auth.py      58      0     26      0   100%\n------------------------------------------------------------------\nTOTAL                     58      0     26      0   100%\nCoverage JSON written to file E:/Homework/SoftwareTest/Assignment1/soft-test-assignment1/llm_tool_materials/.llm_metrics_tmp/coverage_metrics_main.json\n\n\n============================= 18 passed in 0.17s ==============================\n",
+    "coverage_stderr": ""
+  }
+}

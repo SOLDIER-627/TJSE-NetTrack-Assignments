@@ -1,0 +1,362 @@
+{
+  "meta": {
+    "generated_at": "2026-04-16T17:15:40",
+    "project_root": "E:\\Homework\\SoftwareTest\\Assignment1\\soft-test-assignment1",
+    "module_path": "E:\\Homework\\SoftwareTest\\Assignment1\\soft-test-assignment1\\whitebox_target\\order_checkout.py",
+    "module_import": "whitebox_target.order_checkout",
+    "test_targets": [
+      "tests/test_order_checkout_manual_baseline.py"
+    ],
+    "coverage_entry_key": "whitebox_target\\order_checkout.py",
+    "pytest_return_code": 0,
+    "pytest_du_trace_return_code": 0
+  },
+  "statement": {
+    "covered": 113,
+    "total": 113,
+    "coverage_percent": 100.0,
+    "missing_lines": []
+  },
+  "branch": {
+    "covered": 66,
+    "total": 66,
+    "coverage_percent": 100.0,
+    "missing_branches": [],
+    "partial_branches": 0
+  },
+  "condition_lite": {
+    "covered_outcomes": 66,
+    "total_outcomes": 66,
+    "coverage_percent": 100.0
+  },
+  "path_lite": {
+    "observed_paths": 39,
+    "target_paths": 48,
+    "coverage_percent": 81.25,
+    "path_max_tests": 80
+  },
+  "du_lite": {
+    "covered_pairs": 106,
+    "total_pairs": 112,
+    "coverage_percent": 94.64
+  },
+  "functions": [
+    {
+      "name": "_round2",
+      "line_range": {
+        "start": 29,
+        "end": 31
+      },
+      "cyclomatic_complexity": 1,
+      "condition_points": [],
+      "condition": {
+        "covered_outcomes": 0,
+        "total_outcomes": 0,
+        "coverage_percent": 0.0
+      },
+      "path": {
+        "target_paths": 1,
+        "observed_paths": 2,
+        "coverage_percent": 100.0
+      },
+      "du": {
+        "covered_pairs": 1,
+        "total_pairs": 1,
+        "coverage_percent": 100.0
+      }
+    },
+    {
+      "name": "calculate_discount",
+      "line_range": {
+        "start": 101,
+        "end": 137
+      },
+      "cyclomatic_complexity": 12,
+      "condition_points": [
+        {
+          "line": 107,
+          "kind": "if",
+          "expr": "subtotal < 0"
+        },
+        {
+          "line": 111,
+          "kind": "if",
+          "expr": "member not in MEMBERSHIP_DISCOUNT"
+        },
+        {
+          "line": 118,
+          "kind": "if",
+          "expr": "coupon_code == \"SAVE10\""
+        },
+        {
+          "line": 120,
+          "kind": "if",
+          "expr": "coupon_code == \"NEWUSER15\""
+        },
+        {
+          "line": 122,
+          "kind": "if",
+          "expr": "coupon_code == \"HALF20\""
+        },
+        {
+          "line": 124,
+          "kind": "if",
+          "expr": "coupon_code in (\"\", \"NO_DISCOUNT\", \"FREESHIP\")"
+        },
+        {
+          "line": 129,
+          "kind": "if",
+          "expr": "coupon_code == \"NEWUSER15\""
+        }
+      ],
+      "condition": {
+        "covered_outcomes": 14,
+        "total_outcomes": 14,
+        "coverage_percent": 100.0
+      },
+      "path": {
+        "target_paths": 12,
+        "observed_paths": 8,
+        "coverage_percent": 66.67
+      },
+      "du": {
+        "covered_pairs": 21,
+        "total_pairs": 23,
+        "coverage_percent": 91.3
+      }
+    },
+    {
+      "name": "calculate_shipping",
+      "line_range": {
+        "start": 140,
+        "end": 174
+      },
+      "cyclomatic_complexity": 13,
+      "condition_points": [
+        {
+          "line": 147,
+          "kind": "if",
+          "expr": "payable_amount < 0"
+        },
+        {
+          "line": 149,
+          "kind": "if",
+          "expr": "total_weight < 0"
+        },
+        {
+          "line": 151,
+          "kind": "if",
+          "expr": "not isinstance(region, str)"
+        },
+        {
+          "line": 155,
+          "kind": "if",
+          "expr": "region_key not in SHIPPING_BASE"
+        },
+        {
+          "line": 159,
+          "kind": "if",
+          "expr": "express"
+        },
+        {
+          "line": 161,
+          "kind": "if",
+          "expr": "total_weight > 5"
+        },
+        {
+          "line": 166,
+          "kind": "if",
+          "expr": "not express"
+        },
+        {
+          "line": 167,
+          "kind": "if",
+          "expr": "payable_amount >= 88 and region_key != \"remote\""
+        },
+        {
+          "line": 169,
+          "kind": "if",
+          "expr": "coupon_code == \"FREESHIP\" and payable_amount >= 50"
+        },
+        {
+          "line": 172,
+          "kind": "if",
+          "expr": "free_shipping"
+        }
+      ],
+      "condition": {
+        "covered_outcomes": 20,
+        "total_outcomes": 20,
+        "coverage_percent": 100.0
+      },
+      "path": {
+        "target_paths": 13,
+        "observed_paths": 10,
+        "coverage_percent": 76.92
+      },
+      "du": {
+        "covered_pairs": 18,
+        "total_pairs": 20,
+        "coverage_percent": 90.0
+      }
+    },
+    {
+      "name": "calculate_subtotal",
+      "line_range": {
+        "start": 91,
+        "end": 98
+      },
+      "cyclomatic_complexity": 2,
+      "condition_points": [
+        {
+          "line": 95,
+          "kind": "for",
+          "expr": "<iter>"
+        }
+      ],
+      "condition": {
+        "covered_outcomes": 2,
+        "total_outcomes": 2,
+        "coverage_percent": 100.0
+      },
+      "path": {
+        "target_paths": 2,
+        "observed_paths": 3,
+        "coverage_percent": 100.0
+      },
+      "du": {
+        "covered_pairs": 7,
+        "total_pairs": 9,
+        "coverage_percent": 77.78
+      }
+    },
+    {
+      "name": "checkout_order",
+      "line_range": {
+        "start": 177,
+        "end": 214
+      },
+      "cyclomatic_complexity": 2,
+      "condition_points": [],
+      "condition": {
+        "covered_outcomes": 0,
+        "total_outcomes": 0,
+        "coverage_percent": 0.0
+      },
+      "path": {
+        "target_paths": 2,
+        "observed_paths": 4,
+        "coverage_percent": 100.0
+      },
+      "du": {
+        "covered_pairs": 25,
+        "total_pairs": 25,
+        "coverage_percent": 100.0
+      }
+    },
+    {
+      "name": "normalize_items",
+      "line_range": {
+        "start": 34,
+        "end": 88
+      },
+      "cyclomatic_complexity": 18,
+      "condition_points": [
+        {
+          "line": 35,
+          "kind": "if",
+          "expr": "not isinstance(items, list) or not items"
+        },
+        {
+          "line": 40,
+          "kind": "for",
+          "expr": "<iter>"
+        },
+        {
+          "line": 41,
+          "kind": "if",
+          "expr": "not isinstance(item, dict)"
+        },
+        {
+          "line": 49,
+          "kind": "if",
+          "expr": "not isinstance(sku_raw, str)"
+        },
+        {
+          "line": 52,
+          "kind": "if",
+          "expr": "not sku"
+        },
+        {
+          "line": 55,
+          "kind": "if",
+          "expr": "not isinstance(qty, int)"
+        },
+        {
+          "line": 57,
+          "kind": "if",
+          "expr": "qty <= 0 or qty > MAX_QTY_PER_LINE"
+        },
+        {
+          "line": 60,
+          "kind": "if",
+          "expr": "not isinstance(unit_price, (int, float))"
+        },
+        {
+          "line": 62,
+          "kind": "if",
+          "expr": "unit_price < 0"
+        },
+        {
+          "line": 65,
+          "kind": "if",
+          "expr": "not isinstance(unit_weight, (int, float))"
+        },
+        {
+          "line": 67,
+          "kind": "if",
+          "expr": "unit_weight < 0"
+        },
+        {
+          "line": 70,
+          "kind": "if",
+          "expr": "sku not in merged"
+        },
+        {
+          "line": 80,
+          "kind": "if",
+          "expr": "existing[\"unit_price\"] != float(unit_price)"
+        },
+        {
+          "line": 82,
+          "kind": "if",
+          "expr": "existing[\"unit_weight\"] != float(unit_weight)"
+        },
+        {
+          "line": 85,
+          "kind": "if",
+          "expr": "existing[\"qty\"] > MAX_QTY_PER_LINE"
+        }
+      ],
+      "condition": {
+        "covered_outcomes": 30,
+        "total_outcomes": 30,
+        "coverage_percent": 100.0
+      },
+      "path": {
+        "target_paths": 18,
+        "observed_paths": 16,
+        "coverage_percent": 88.89
+      },
+      "du": {
+        "covered_pairs": 34,
+        "total_pairs": 34,
+        "coverage_percent": 100.0
+      }
+    }
+  ],
+  "raw_pytest_output": {
+    "coverage_stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.12.7, pytest-7.4.0, pluggy-1.0.0 -- D:\\machineLearning\\anaconda3\\python.exe\ncachedir: .pytest_cache\nrootdir: E:\\Homework\\SoftwareTest\\Assignment1\\soft-test-assignment1\nplugins: cov-4.1.0\ncollecting ... collected 38 items\n\ntests/test_order_checkout_manual_baseline.py::test_round2_handles_floating_artifact PASSED [  2%]\ntests/test_order_checkout_manual_baseline.py::test_normalize_items_merge_same_sku_within_limit PASSED [  5%]\ntests/test_order_checkout_manual_baseline.py::test_normalize_items_non_list_raises_valueerror PASSED [  7%]\ntests/test_order_checkout_manual_baseline.py::test_normalize_items_empty_list_raises_valueerror PASSED [ 10%]\ntests/test_order_checkout_manual_baseline.py::test_normalize_items_non_dict_item_raises_typeerror PASSED [ 13%]\ntests/test_order_checkout_manual_baseline.py::test_normalize_items_sku_not_string_raises_typeerror PASSED [ 15%]\ntests/test_order_checkout_manual_baseline.py::test_normalize_items_sku_empty_after_strip_raises_valueerror PASSED [ 18%]\ntests/test_order_checkout_manual_baseline.py::test_normalize_items_qty_not_int_raises_typeerror PASSED [ 21%]\ntests/test_order_checkout_manual_baseline.py::test_normalize_items_qty_out_of_range_raises_valueerror PASSED [ 23%]\ntests/test_order_checkout_manual_baseline.py::test_normalize_items_unit_price_not_numeric_raises_typeerror PASSED [ 26%]\ntests/test_order_checkout_manual_baseline.py::test_normalize_items_unit_price_negative_raises_valueerror PASSED [ 28%]\ntests/test_order_checkout_manual_baseline.py::test_normalize_items_unit_weight_not_numeric_raises_typeerror PASSED [ 31%]\ntests/test_order_checkout_manual_baseline.py::test_normalize_items_unit_weight_negative_raises_valueerror PASSED [ 34%]\ntests/test_order_checkout_manual_baseline.py::test_normalize_items_duplicate_price_mismatch_raises_valueerror PASSED [ 36%]\ntests/test_order_checkout_manual_baseline.py::test_normalize_items_duplicate_weight_mismatch_raises_valueerror PASSED [ 39%]\ntests/test_order_checkout_manual_baseline.py::test_normalize_items_merged_qty_exceeds_limit_raises_valueerror PASSED [ 42%]\ntests/test_order_checkout_manual_baseline.py::test_calculate_subtotal_happy_path PASSED [ 44%]\ntests/test_order_checkout_manual_baseline.py::test_calculate_subtotal_propagates_items_error PASSED [ 47%]\ntests/test_order_checkout_manual_baseline.py::test_calculate_discount_negative_subtotal_raises_valueerror PASSED [ 50%]\ntests/test_order_checkout_manual_baseline.py::test_calculate_discount_invalid_membership_raises_valueerror PASSED [ 52%]\ntests/test_order_checkout_manual_baseline.py::test_calculate_discount_save10_threshold PASSED [ 55%]\ntests/test_order_checkout_manual_baseline.py::test_calculate_discount_newuser15_strategy_is_better_of PASSED [ 57%]\ntests/test_order_checkout_manual_baseline.py::test_calculate_discount_half20_branches PASSED [ 60%]\ntests/test_order_checkout_manual_baseline.py::test_calculate_discount_unknown_coupon_raises_valueerror PASSED [ 63%]\ntests/test_order_checkout_manual_baseline.py::test_calculate_discount_freeship_keeps_coupon_discount_zero PASSED [ 65%]\ntests/test_order_checkout_manual_baseline.py::test_calculate_shipping_negative_payable_raises_valueerror PASSED [ 68%]\ntests/test_order_checkout_manual_baseline.py::test_calculate_shipping_negative_weight_raises_valueerror PASSED [ 71%]\ntests/test_order_checkout_manual_baseline.py::test_calculate_shipping_region_not_string_raises_typeerror PASSED [ 73%]\ntests/test_order_checkout_manual_baseline.py::test_calculate_shipping_invalid_region_raises_valueerror PASSED [ 76%]\ntests/test_order_checkout_manual_baseline.py::test_calculate_shipping_threshold_free_shipping_local PASSED [ 78%]\ntests/test_order_checkout_manual_baseline.py::test_calculate_shipping_remote_not_eligible_for_threshold_free_shipping PASSED [ 81%]\ntests/test_order_checkout_manual_baseline.py::test_calculate_shipping_freeship_coupon_behavior PASSED [ 84%]\ntests/test_order_checkout_manual_baseline.py::test_calculate_shipping_overweight_and_boundary PASSED [ 86%]\ntests/test_order_checkout_manual_baseline.py::test_checkout_order_happy_path PASSED [ 89%]\ntests/test_order_checkout_manual_baseline.py::test_checkout_order_invalid_items_propagates_valueerror PASSED [ 92%]\ntests/test_order_checkout_manual_baseline.py::test_checkout_order_invalid_region_propagates_valueerror PASSED [ 94%]\ntests/test_order_checkout_manual_baseline.py::test_checkout_order_high_value_risk_tag PASSED [ 97%]\ntests/test_order_checkout_manual_baseline.py::test_checkout_order_freeship_coupon_integration PASSED [100%]\n\n---------- coverage: platform win32, python 3.12.7-final-0 -----------\nName                                Stmts   Miss Branch BrPart  Cover   Missing\n-------------------------------------------------------------------------------\nwhitebox_target\\order_checkout.py     113      0     66      0   100%\n-------------------------------------------------------------------------------\nTOTAL                                 113      0     66      0   100%\nCoverage JSON written to file E:/Homework/SoftwareTest/Assignment1/soft-test-assignment1/llm_tool_materials/.llm_metrics_tmp/coverage_metrics_main.json\n\n\n============================= 38 passed in 0.20s ==============================\n",
+    "coverage_stderr": ""
+  }
+}

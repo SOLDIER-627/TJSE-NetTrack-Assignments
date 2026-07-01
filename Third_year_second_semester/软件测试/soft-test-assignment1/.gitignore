@@ -1,0 +1,5 @@
+.env
+.coverage
+__pycache__/
+.pytest_cache/
+llm_tool_materials/.llm_metrics_tmp/

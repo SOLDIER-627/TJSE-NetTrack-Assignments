@@ -1,0 +1,7 @@
+flask==2.3.3
+flask-cors==4.0.0
+web3==6.11.3
+eth-account==0.9.0
+typing_extensions>=4.5.0
+protobuf>=4.21.6
+openai>=1.0.0
